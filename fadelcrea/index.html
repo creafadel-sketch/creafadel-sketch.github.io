@@ -120,6 +120,19 @@ nav.solid{background:rgba(17,17,16,.94);backdrop-filter:blur(10px);padding-top:1
 .card .cnt{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;background:rgba(17,17,16,.75);color:var(--bone);padding:6px 9px;letter-spacing:.06em}
 .card.hide{display:none}
 
+/* photos */
+.pf button{border-color:var(--line);color:#4a463f}
+.pf button:hover{border-color:var(--ink);color:var(--ink)}
+.wall{columns:4 260px;column-gap:14px}
+.ph{break-inside:avoid;margin-bottom:14px;position:relative;cursor:pointer;overflow:hidden;background:#ddd6cb}
+.ph img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(10,10,9,.85));color:var(--bone);font-size:13px;opacity:0;transition:opacity .3s}
+.ph figcaption b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.ph:hover figcaption{opacity:1}
+.btn.dk:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+@media (hover:none){.ph figcaption{opacity:1;padding-top:26px}}
+
 /* films */
 .reel{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden;margin-bottom:22px}
 .reel img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s}
@@ -184,7 +197,7 @@ footer a{color:var(--bone)}
 .wa:hover{transform:scale(1.08)}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.97);display:none;flex-direction:column;color:var(--bone)}
+.lb{position:fixed;inset:0;z-index:100;background:#0a0a09;display:none;flex-direction:column;color:var(--bone)}
 .lb.on{display:flex}
 .lb .top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);gap:20px}
 .lb .top h5{font-family:'Archivo Black';font-weight:400;font-size:20px}
@@ -250,6 +263,7 @@ footer a{color:var(--bone)}
   <div class="links" id="links">
     <a href="#poles">Nos pôles</a>
     <a href="#realisations">Réalisations</a>
+    <a href="#photos">Photos</a>
     <a href="#films">Films</a>
     <a href="#references">Références</a>
     <a href="#methode">Méthode</a>
@@ -316,10 +330,22 @@ footer a{color:var(--bone)}
   </div>
 </section>
 
-<section id="films" class="dark" style="padding-top:0">
+<section id="photos">
   <div class="wrap">
     <div class="sh reveal">
-      <div><div class="kick">03 — Films</div><h2 class="blk">La vidéo<br>qui fait parler<span class="dot">.</span></h2></div>
+      <div><div class="kick">03 — Réalisations photo</div><h2 class="blk">L’image<br>juste<span class="dot">.</span></h2></div>
+      <p>Événements, institutions, portraits, hôtellerie, produits, scène et reportage : une sélection de nos photographies. Cliquez sur une photo pour l’agrandir.</p>
+    </div>
+    <div class="filters pf" id="pfilters"></div>
+    <div class="wall" id="wall"></div>
+    <div class="more"><button class="btn ghost dk" id="morephotos">Voir plus de photos</button></div>
+  </div>
+</section>
+
+<section id="films" class="dark">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">04 — Films</div><h2 class="blk">La vidéo<br>qui fait parler<span class="dot">.</span></h2></div>
       <p>Films institutionnels, aftermovies, spots et formats réseaux sociaux : tournés, montés et étalonnés par notre équipe.</p>
     </div>
     <div class="reel reveal" id="reel"><img src="../video/showreel-sfn-2026.jpg" alt="Showreel 2026"><span class="play"></span><div class="rc"><div class="kick" style="color:var(--acc)">Showreel 2026</div><h4>Deux minutes pour nous découvrir</h4></div></div>
@@ -333,7 +359,7 @@ footer a{color:var(--bone)}
 <section id="references">
   <div class="wrap">
     <div class="sh reveal">
-      <div><div class="kick">04 — Références</div><h2 class="blk">Ils nous font<br>confiance<span class="dot">.</span></h2></div>
+      <div><div class="kick">05 — Références</div><h2 class="blk">Ils nous font<br>confiance<span class="dot">.</span></h2></div>
       <p>Ambassades, agences de coopération, établissements publics, groupes privés et marques grand public.</p>
     </div>
   </div>
@@ -344,7 +370,7 @@ footer a{color:var(--bone)}
 <section id="methode" class="dark">
   <div class="wrap">
     <div class="sh reveal">
-      <div><div class="kick">05 — Méthode</div><h2 class="blk">Simple, rapide,<br>maîtrisé<span class="dot">.</span></h2></div>
+      <div><div class="kick">06 — Méthode</div><h2 class="blk">Simple, rapide,<br>maîtrisé<span class="dot">.</span></h2></div>
       <p>Un process clair, du premier échange à la livraison des fichiers, avec un interlocuteur unique.</p>
     </div>
     <div class="steps reveal">
@@ -358,7 +384,7 @@ footer a{color:var(--bone)}
 
 <section id="contact" class="dark contact" style="padding-top:40px">
   <div class="wrap">
-    <div class="kick">06 — Contact</div>
+    <div class="kick">07 — Contact</div>
     <h2 class="blk" style="margin-top:14px">Parlons de<br>votre projet<span class="dot">.</span></h2>
     <div class="cgrid">
       <div class="clist">
@@ -407,9 +433,6 @@ const P = [
   ['event','ITA — Pavillon italien','Siagro 2024','Salon international des industries agroalimentaires, CICES Dakar.',['p-063'],''],
   ['event','CVL International','10 ans de CVL','Anniversaire de l’entreprise : interviews, portraits, photocall et soirée.',['x_cvl','n_cvl'],'h'],
   ['event','Shop Me Away','10 ans de la marque','Reportage, prises de parole, photocall et photo de groupe.',['p-065','n_shopme'],'h'],
-  ['event','Ambassade de Guinée','Fête de l’indépendance','Réception officielle à Dakar : discours, invités et moments forts.',['g_1554','g_1589'],''],
-  ['event','Événementiel & corporate','Capter l’instant','Conférences, cérémonies et rencontres professionnelles.',['p-054','p-045','p-049','p-046','p-052','p-050'],''],
-  ['event','Scène & spectacle','Galas & concerts','Concerts, galas et concours : l’émotion en conditions de lumière difficiles.',['sc_carpet','sc_white','sc_youssou','p-062','p-060','p-061'],''],
 
   ['print','Oyass Capital · FONSIS · KfW','Signalétique de scène','Kakémono, fond de scène et bâche partenaires pour le lancement d’Oyass Capital, et visuel pour l’hôpital Le Dantec.',['oy_scene','oy_kakemono','oy_bache','oy_dantec'],'w'],
   ['print','ITA — 100 ans · 1926-2026','Cent ans d’ITA','Bâche, kakémono 80 × 200 cm et papeterie institutionnelle pour Abidjan et Dakar.',['n_100ans','n_kakemono','n_papeterie'],''],
@@ -428,37 +451,75 @@ const P = [
   ['digital','Campagnes digitales','Visuels de marque','Contenus et campagnes pour les réseaux sociaux.',['c08_02','c07_03','c09_00','c09_04','c09_05','c11_06','c09_07'],''],
   ['digital','Produit & beauté','Salim Cosmetics','Packshots de gamme pour une marque de soins : contenus prêts pour le e-commerce et les réseaux.',['pr_salim1','pr_salim2','pr_salim3'],''],
   ['digital','Produit & food','Kadi × Dakar Night Market','Shooting de l’huile d’arachide Kadi : packshot en situation, plateau et portrait du chef.',['n_kadi3','n_kadi1','n_kadi2'],''],
-  ['digital','Hôtellerie & lifestyle','Espaces qui donnent envie','Chambres, bars et rooftops photographiés pour les sites et réseaux des établissements.',['p-038','p-037','p-036','p-040','p-039'],'h'],
-  ['digital','Portraits officiels','ITA & Ambassade d’Italie','Portraits institutionnels pour la communication officielle et la presse.',['pi_ita1','pi_ita2','pi_amb1','pi_amb2','pi_amb3'],'h'],
 ];
 // films: [slug, client, title]
 const F = [
-  ['dp-world-diamniadio','DP World','Diamniadio, octobre 2026'],
-  ['ita-sencon-2026','ITA','Sencon 2026, pavillon italien'],
-  ['anacim-aviation','ANACIM','Film institutionnel aviation civile'],
-  ['fonsis-le-dantec','FONSIS','Hôpital Aristide Le Dantec'],
-  ['thies-feux-tricolores','Ville de Thiès','60 ans après, Thiès a ses feux tricolores'],
-  ['air-transat','Air Transat','Film 4K, juin 2026'],
-  ['cvl-10-ans','CVL International','10 ans de l’entreprise'],
-  ['ita-senepack','ITA','Senepack 2025, pavillon italien'],
-];
-const F2 = [
+  ['dp-world-diamniadio','DP World','Diamniadio, octobre 2026'],['ita-sencon-2026','ITA','Sencon 2026, pavillon italien'],
+  ['anacim-aviation','ANACIM','Film institutionnel aviation civile'],['fonsis-le-dantec','FONSIS','Hôpital Aristide Le Dantec'],
+  ['thies-feux-tricolores','Ville de Thiès','60 ans après, Thiès a ses feux tricolores'],['air-transat','Air Transat','Film 4K, juin 2026'],
+  ['cvl-10-ans','CVL International','10 ans de l’entreprise'],['ita-senepack','ITA','Senepack 2025, pavillon italien'],
   ['ita-forum','ITA','Forum Sénégal-Italie'],['dp-world-mangroves','DP World','Mangroves Day 2026'],
   ['guinee-independance-2026','Ambassade de Guinée','Indépendance 2026'],['ads-corridor','ADS','Corridor Praia-Dakar-Abidjan'],
   ['socomaf-130-ans','Socomaf','130 ans d’histoire'],['sgs-banque-patrimoniale','SGS','Lancement de la Banque Patrimoniale'],
-  ['giz','GIZ','Film institutionnel'],['trust-africa','Trust Africa','Film'],
+  ['giz','GIZ','Film institutionnel'],['trust-africa','Trust Africa','Film complet'],
   ['shop-me-away-10-ans','Shop Me Away','10 ans de la marque'],['aspt-spot-2024','ASPT','Spot publicitaire 2024'],
   ['docteur-sett','Docteur Sett','Film corporate'],['bio24','Bio 24','Film de marque'],
-  ['dakar-restaurant-week','Dakar Restaurant Week','Édition 2024'],['incom-1-minute','INCOM','La soirée en 1 minute'],
-  ['thies-randonnee','Ville de Thiès','Randonnée des anciens du lycée Malick Sy'],['salon-honneur','AIBD','Salon d’honneur'],
-  ['ita-fieravicola','ITA','Fieravicola, Radisson Blu Dakar'],['ita-siagro-2024','ITA','Siagro 2024'],
-  ['joj-dakar-2026','JOJ Dakar 2026','Montage vidéo'],['terou-bi-drone','Terou Bi','Prises de vue aériennes'],
-  ['dakar-vue-du-ciel','Drone','Dakar vue du ciel'],['hexagones-portfolio-2026','Hexagones','Film portfolio 2026'],
-  ['fonsis-oyass','FONSIS','Cérémonie Oyass Capital'],['alm-leaders-day1','Groupe ALM','Africa Supply Chain Leaders'],
+  ['hexagones-portfolio-2026','Hexagones','Film portfolio de l’agence 2026'],['ita-fieravicola','ITA','Fieravicola, Radisson Blu Dakar'],
+  ['ita-siagro-2024','ITA','Siagro 2024, inauguration du pavillon'],['thies-randonnee','Ville de Thiès','Randonnée des anciens du lycée Malick Sy'],
+  ['guinee-independance','Ambassade de Guinée','Fête de l’indépendance'],['guinee-grand-theatre','Ambassade de Guinée','Soirée au Grand Théâtre'],
+  ['thies-film-maire','Ville de Thiès','Film du Maire de Thiès'],['thies-31-dec','Ville de Thiès','Fête du 31 décembre'],
+  ['thies-fetes-maire','Ville de Thiès','Fêtes de fin d’année du Maire'],['salon-honneur','AIBD','Salon d’honneur, février 2026'],
+  ['anacim-en','ANACIM','Aviation civile, version anglaise'],['anacim-ta','ANACIM','Film institutionnel'],
+  ['onga','ONGA','Film'],['dochub','DocHub','Film de présentation'],
+  ['incom-ceremonie','INCOM','Cérémonie complète'],['incom-1-minute','INCOM','La soirée en 1 minute'],
+  ['award','Awards Guinée','3ᵉ édition, Conakry 2026'],['yene-kids-academie','Yéen Kids Académie','Film de l’école'],
+  ['mobilite-urbaine','Mobilité Bleue','Mobilité urbaine à Dakar'],['ter','TER Dakar','Montage vidéo'],
+  ['dakar-restaurant-week','Dakar Restaurant Week','Édition 2024'],['joj-dakar-2026','JOJ Dakar 2026','Montage vidéo'],
+  ['aimac','AIMAC','Cérémonie de remise d’agrément OFA'],['ita-film-v1','ITA × Cibustec','Italian Agri & Food Technology'],
+  ['ita-ve','ITA Dakar','Événement institutionnel'],['onas-2024','ONAS','Pré-hivernage 2024'],
+  ['fonsis-dantec-ceremonie','FONSIS','Hôpital Aristide Le Dantec, cérémonie'],['fonsis-oyass','FONSIS','Cérémonie Oyass Capital, janvier 2024'],
+  ['promoville-somone','Promovilles','Somone'],['promoville-cicad','Promovilles','Journée nationale de l’équité, CICAD'],
+  ['promoville-evenement','Promovilles','Inauguration'],['alm-leaders-day1','Groupe ALM','Africa Supply Chain Leaders, jour 1'],
+  ['alm-leaders-day2','Groupe ALM','Africa Supply Chain Leaders, jour 2'],['tif-forum-2025','TIF Africa','Forum 2025'],
+  ['terou-bi-drone','Terou Bi','Prises de vue aériennes'],['dakar-vue-du-ciel','Drone','Dakar vue du ciel'],
+  ['drone-toubab-dialao','Drone','Toubab Dialao vu du ciel'],['atlantique-surf','Atlantique Surf','Surf à Dakar'],
+  ['gondolier-noel','Noël','Le gondolier de Noël'],
 ];
 const V = [
-  ['ita-mission-infrastructures','ITA','Mission Infrastructures'],['senautoroute-linguema','SENAUTOROUTE','Format réseaux sociaux'],
-  ['2as-reel','2AS','Reel aéroport Blaise Diagne'],['air-transat-vertical','Air Transat','Format vertical'],['go-and-fun','Go and Fun','Format vertical'],
+  ['ita-mission-infrastructures','ITA','Mission Infrastructures'],['senautoroute-linguema','SENAUTOROUTE × Linguema','Format réseaux sociaux'],
+  ['2as-reel','2AS','Reel aéroport Blaise Diagne'],['air-transat-vertical','Air Transat','Format vertical'],
+  ['azelai','Azelai','Format vertical'],['go-and-fun','Go and Fun','Format vertical'],
+];
+// photos: [cat, kicker, title, imgs]
+const PC = {event:'Événementiel', inst:'Institutionnel', portrait:'Portrait', hotel:'Hôtellerie & produit', scene:'Scène, sport & reportage'};
+const PH = [
+  ['event','ITA · Noom Hôtel Dakar 2026','Mission Infrastructures',['m_group','m_speech','m_panel','m_b2b','m_cibus','m_100ans']],
+  ['event','TIF Africa · Dakar 2026','Tourism & Investment Forum',['tif_4170','tif_3873','tif_4033','tif_4262','tif_4336','tif_3900','tif_4331','tif_4173']],
+  ['event','ITA · Forum Sénégal-Italie 2025','Forum Sénégal-Italie',['fo_072','fo_160','fo_078','fo_093']],
+  ['event','ITA · Pavillon italien','Sur le stand',['st_723','st_795','st_733','st_821']],
+  ['event','AIMAC · Aviation civile','Cap sur l’aviation',['am_speech','am_students','am_table','am_meet','am_crowd','am_duo','am_crowd2']],
+  ['event','Conférence internationale · 2023','Philanthropie africaine',['ph_panel2','ph_dance','ph_hand','ph_panel1']],
+  ['event','Événementiel & corporate','Capter l’instant',['p-054','p-045','p-049','p-046','p-052','p-050','p-047','r_drw']],
+  ['inst','Ambassade de Guinée','Fête de l’indépendance',['g_1554','g_1589']],
+  ['inst','Ville de Thiès · Institution','Prise de parole',['di_587','di_599','di_567','di_607','di_572']],
+  ['inst','Ville de Thiès','Conseil municipal',['th_hands','th_plate','th_council','ch_481']],
+  ['inst','Promovilles · MESRI','Temps forts publics',['eq_878','eq_908','eq_816','br_683']],
+  ['portrait','ITA · Ambassade d’Italie','Portraits officiels',['pi_ita1','pi_ita2','pi_amb1','pi_amb2','pi_amb3']],
+  ['portrait','Studio & bureau','Portraits corporate',['pc_lib1','pc_lib2','pc_femme','pc_homme','pc_lib3']],
+  ['portrait','Portrait · Studio sur site','Studio sur site',['ps_27','ps_71','ps_31','ps_113','ps_42','ps_118']],
+  ['portrait','Portrait & mode','Le regard juste',['n_maire','n_fashion']],
+  ['portrait','Portrait & mode · Street','Couleurs urbaines',['p_duo','p_wax','p_afro']],
+  ['hotel','Hôtellerie & lifestyle','Espaces qui donnent envie',['p-038','p-037','p-036','p-040','p-039']],
+  ['hotel','Hôtellerie · Mövenpick','Lodges sur l’eau',['ch_761','ch_494','ch_725','ch_727','p-041']],
+  ['hotel','Hôtellerie · Movimpik','Bar & plage',['mv_plage','mv_bar1','mv_bar2']],
+  ['hotel','Produit & beauté','La marque, en lumière',['p-058','p-057','p-056','p-059']],
+  ['hotel','Produit & beauté','Salim Cosmetics',['pr_salim1','pr_salim2','pr_salim3']],
+  ['hotel','Produit & food','Kadi × Dakar Night Market',['n_kadi3','n_kadi1','n_kadi2']],
+  ['scene','Scène & artistes','Sur scène',['sc_white','sc_youssou','sc_carpet']],
+  ['scene','Scène & spectacle','Couronner le moment',['p-062','p-060','p-061']],
+  ['scene','Sport & live','L’énergie du direct',['s_stade','s_bal','c21_04','c21_00','c21_05','c21_02']],
+  ['scene','Reportage','Le pays en mouvement',['p-043','p-053','p-042','p-044','p-055']],
+  ['scene','Culture & regard','Le Sénégal, autrement',['c_goree1','c_goree2','c22_07','c19_04','c19_02','p-029']],
 ];
 const R = ['ITA — Italian Trade Agency','Ambassade d’Italie','Ambassade de Guinée','FONSIS','DP World','Air Transat','ANACIM','AIBD','2AS','Autoroute du Sénégal','ONAS','GIZ','Oyass Capital','Ville de Thiès','Groupe ALM','Africa Supply Chain Awards','TIF Africa','JOJ Dakar 2026','CVL International','Shop Me Away','Socomaf','SGS','Trust Africa','Promovilles','BRII','AIMAC','INCOM','ASPT','Terou Bi','Senepack','Siagro','Fieravicola','Lab Innova for Africa','Bio 24','Docteur Sett','Kadi','Dakar Night Market','Dakar Restaurant Week','Salim Cosmetics','Game Hub Sénégal','Hexagones','Yéen Kids Académie','Movimpik','Eaux Baobab','WE FUND','G-Field Data Services','Thiès Fashion Show'];
 
@@ -486,12 +547,26 @@ $('#grid').onclick = e => { const c = e.target.closest('.card'); if (!c) return;
 
 // films
 const film = (f, v) => `<div class="film" data-s="${f[0]}" data-c="${esc(f[1])}" data-t="${esc(f[2])}"><div class="fi"><img loading="lazy" src="../video/${f[0]}.jpg" alt="${esc(f[1]+' — '+f[2])}"><span class="play"></span></div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div>`;
-$('#films-grid').innerHTML = F.map(f => film(f)).join('');
+const FIRST = 12;
+$('#films-grid').innerHTML = F.slice(0, FIRST).map(f => film(f)).join('');
 $('#verts').innerHTML = V.map(f => film(f)).join('');
-let shown = 0;
-$('#morefilms').onclick = () => { const add = F2.slice(shown, shown+8); shown += 8;
-  $('#films-grid').insertAdjacentHTML('beforeend', add.map(f => film(f)).join(''));
-  if (shown >= F2.length) $('#morefilms').remove(); };
+$('#morefilms').textContent = 'Voir les ' + (F.length - FIRST) + ' autres films';
+$('#morefilms').onclick = () => { $('#films-grid').insertAdjacentHTML('beforeend', F.slice(FIRST).map(f => film(f)).join('')); $('#morefilms').remove(); };
+
+// photos
+const PHS = []; PH.forEach(p => p[3].forEach(n => PHS.push({cat:p[0], k:p[1], t:p[2], img:I(n)})));
+let pcur = 'all', plim = 24;
+const pcount = {all:PHS.length}; PHS.forEach(x => pcount[x.cat] = (pcount[x.cat]||0)+1);
+$('#pfilters').innerHTML = [['all','Toutes'], ...Object.entries(PC)].map(([k,l]) => `<button data-f="${k}" class="${k==='all'?'on':''}">${l}<small>${pcount[k]}</small></button>`).join('');
+const plist = () => PHS.filter(x => pcur==='all' || x.cat===pcur);
+function drawWall(){ const l = plist();
+  $('#wall').innerHTML = l.slice(0, plim).map((x,j) => `<figure class="ph" data-j="${j}"><img loading="lazy" src="${x.img}" alt="${esc(x.t)}"><figcaption><b>${esc(x.k)}</b>${esc(x.t)}</figcaption></figure>`).join('');
+  const b = $('#morephotos'); b.style.display = l.length > plim ? '' : 'none'; b.textContent = 'Voir plus de photos (' + (l.length - plim) + ')';
+  document.querySelectorAll('#pfilters button').forEach(b => b.classList.toggle('on', b.dataset.f===pcur)); }
+$('#pfilters').onclick = e => { const b = e.target.closest('button'); if (!b) return; pcur = b.dataset.f; plim = 24; drawWall(); };
+$('#morephotos').onclick = () => { plim += 24; drawWall(); };
+$('#wall').onclick = e => { const f = e.target.closest('.ph'); if (!f) return; openLB(plist(), +f.dataset.j, null, null, null); };
+drawWall();
 document.addEventListener('click', e => { const f = e.target.closest('.film'); if (!f) return;
   const all = [...document.querySelectorAll('.film')]; const list = all.map(x => ({vid:x.dataset.s, k:x.dataset.c, t:x.dataset.t}));
   openLB(list, all.indexOf(f), null, null, null, true); });
@@ -505,12 +580,12 @@ $('#refgrid').innerHTML = R.map(r => `<span>${esc(r)}</span>`).join('');
 // lightbox
 let L = [], li = 0, lbMeta = {};
 function openLB(list, i, k, t, d, isVid){ L = list; li = i; lbMeta = {k, t, d, isVid}; $('#lb').classList.add('on'); document.body.style.overflow='hidden'; drawLB();
-  $('#lbth').innerHTML = isVid || L.length<2 ? '' : L.map((x,j) => `<img src="${x.img}" data-j="${j}" alt="">`).join(''); markTh(); }
+  $('#lbth').innerHTML = isVid || L.length<2 || L.length>40 ? '' : L.map((x,j) => `<img src="${x.img}" data-j="${j}" alt="">`).join(''); markTh(); }
 function drawLB(){ const s = $('#lbs'); s.querySelectorAll('img,video').forEach(x => x.remove()); const it = L[li];
   if (it.vid){ const v = document.createElement('video'); v.src = '../video/'+it.vid+'.mp4'; v.poster = '../video/'+it.vid+'.jpg'; v.controls = true; v.autoplay = true; v.playsInline = true; s.prepend(v);
     $('#lbk').textContent = it.k; $('#lbt').textContent = it.t; $('#lbd').textContent = (li+1)+' / '+L.length; }
-  else { const im = document.createElement('img'); im.src = it.img; im.alt = lbMeta.t||''; s.prepend(im);
-    $('#lbk').textContent = lbMeta.k; $('#lbt').textContent = lbMeta.t; $('#lbd').textContent = (L.length>1?(li+1)+' / '+L.length+' — ':'')+lbMeta.d; }
+  else { const im = document.createElement('img'); im.src = it.img; im.alt = it.t||lbMeta.t||''; s.prepend(im);
+    $('#lbk').textContent = it.k||lbMeta.k; $('#lbt').textContent = it.t||lbMeta.t; $('#lbd').textContent = (L.length>1?(li+1)+' / '+L.length:'')+(lbMeta.d?' — '+lbMeta.d:''); }
   $('#lbp').style.display = $('#lbn').style.display = L.length>1 ? '' : 'none'; markTh(); }
 function markTh(){ document.querySelectorAll('#lbth img').forEach((x,j) => x.classList.toggle('on', j===li)); }
 function step(n){ li = (li+n+L.length)%L.length; drawLB(); }
