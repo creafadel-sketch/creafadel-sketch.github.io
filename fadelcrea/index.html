@@ -55,7 +55,7 @@ nav.solid{background:rgba(17,17,16,.94);backdrop-filter:blur(10px);padding-top:1
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--bone);background:#000;overflow:hidden;padding:0}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:hz 18s ease-out forwards}
+.hero>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:hz 18s ease-out forwards}
 @keyframes hz{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,16,.55) 0%,rgba(17,17,16,.1) 35%,rgba(17,17,16,.92) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px)}
@@ -273,7 +273,7 @@ footer a{color:var(--bone)}
 </nav>
 
 <header class="hero" id="top">
-  <img src="../img/tif_4170.webp" alt="Couverture du Tourism & Investment Forum à Dakar par Fadel Crea Consulting">
+  <video class="bg" autoplay muted loop playsinline preload="auto" poster="../video/showreel-fadelcrea.jpg" aria-label="Showreel Fadel Crea Consulting"><source src="../video/showreel-fadelcrea-bg.mp4" type="video/mp4"></video>
   <div class="loc">DAKAR — SÉNÉGAL</div>
   <div class="wrap">
     <div class="kick" style="color:#cfc7ba">Agence de communication 360°</div>
@@ -284,6 +284,7 @@ footer a{color:var(--bone)}
         <div class="poles-chips"><span>Communication</span><span>Impression</span><span>Communication digitale</span><span>Événementiel</span></div>
       </div>
       <div class="ctas">
+        <button class="btn ghost" id="herosound" type="button">▶ Showreel avec le son</button>
         <a href="#realisations" class="btn ghost">Voir nos réalisations</a>
         <a href="#contact" class="btn">Parlons de votre projet →</a>
       </div>
@@ -348,7 +349,7 @@ footer a{color:var(--bone)}
       <div><div class="kick">04 — Films</div><h2 class="blk">La vidéo<br>qui fait parler<span class="dot">.</span></h2></div>
       <p>Films institutionnels, aftermovies, spots et formats réseaux sociaux : tournés, montés et étalonnés par notre équipe.</p>
     </div>
-    <div class="reel reveal" id="reel"><img src="../video/showreel-sfn-2026.jpg" alt="Showreel 2026"><span class="play"></span><div class="rc"><div class="kick" style="color:var(--acc)">Showreel 2026</div><h4>Deux minutes pour nous découvrir</h4></div></div>
+    <div class="reel reveal" id="reel"><img src="../video/showreel-fadelcrea.jpg" alt="Showreel 2026"><span class="play"></span><div class="rc"><div class="kick" style="color:var(--acc)">Showreel 2026</div><h4>Deux minutes pour nous découvrir</h4></div></div>
     <div class="films" id="films-grid"></div>
     <div class="kick" style="margin-top:56px">Formats verticaux · Reels & réseaux sociaux</div>
     <div class="verts" id="verts"></div>
@@ -570,7 +571,8 @@ drawWall();
 document.addEventListener('click', e => { const f = e.target.closest('.film'); if (!f) return;
   const all = [...document.querySelectorAll('.film')]; const list = all.map(x => ({vid:x.dataset.s, k:x.dataset.c, t:x.dataset.t}));
   openLB(list, all.indexOf(f), null, null, null, true); });
-$('#reel').onclick = () => openLB([{vid:'showreel-sfn-2026', k:'Showreel', t:'Showreel 2026'}], 0, null, null, null, true);
+$('#reel').onclick = () => openLB([{vid:'showreel-fadelcrea', k:'Showreel', t:'Showreel 2026'}], 0, null, null, null, true);
+$('#herosound').onclick = () => $('#reel').onclick();
 
 // references
 const mq = R.map(r => `<span>${esc(r)}</span>`).join('');
