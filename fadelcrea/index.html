@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadel Crea Consulting — Agence de communication 360° à Dakar</title>
+<meta name="description" content="Fadel Crea Consulting, agence de communication à Dakar : communication & identité visuelle, impression & signalétique, communication digitale & vidéo, couverture événementielle 360°.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fadel Crea Consulting — Agence de communication 360°">
+<meta property="og:description" content="Communication · Impression · Communication digitale · Événementiel. Dakar, Sénégal.">
+<meta property="og:url" content="https://creafadel-sketch.github.io/fadelcrea/">
+<meta property="og:image" content="https://creafadel-sketch.github.io/fadelcrea/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--ink:#111110;--bone:#F3EEE6;--acc:#FF5A1F;--mute:#8C857A;--line:rgba(17,17,16,.12);--lined:rgba(243,238,230,.14);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--bone);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.blk{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;letter-spacing:-.025em;line-height:.95}
+.ser{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0}
+.dot{color:var(--acc)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+section{padding:clamp(72px,10vw,140px) 0}
+.dark{background:var(--ink);color:var(--bone)}
+.dark .kick{color:#9d968a}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);transition:background .3s,padding .3s;color:var(--bone)}
+nav.solid{background:rgba(17,17,16,.94);backdrop-filter:blur(10px);padding-top:11px;padding-bottom:11px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo .fc{font-family:'Archivo Black';font-size:28px;letter-spacing:-.03em;color:var(--acc);line-height:1}
+.logo .fc i{font-style:normal;color:var(--bone)}
+.logo .nm{font-family:'Archivo Black';font-size:15px;letter-spacing:-.01em;line-height:1}
+.logo .nm em{display:block;font-family:'Instrument Serif';font-style:italic;font-size:15px;font-weight:400;letter-spacing:0;opacity:.85;margin-top:1px}
+.links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}
+.links a:not(.btn){opacity:.8}.links a:not(.btn):hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;padding:13px 22px;font-weight:700;font-size:14px;letter-spacing:.02em;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#ff6e3a}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.burger{display:none;width:28px;height:18px;position:relative}
+.burger span{position:absolute;left:0;right:0;height:2px;background:currentColor}
+.burger span:nth-child(1){top:0}.burger span:nth-child(2){top:8px}.burger span:nth-child(3){top:16px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--bone);background:#000;overflow:hidden;padding:0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:hz 18s ease-out forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,16,.55) 0%,rgba(17,17,16,.1) 35%,rgba(17,17,16,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px)}
+.hero h1{font-size:clamp(64px,13.5vw,210px)}
+.hero h1 .ser{display:block;font-size:.42em;margin-top:.06em;letter-spacing:0}
+.hero .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:36px;border-top:1px solid var(--lined);padding-top:28px}
+.hero .lead p{font-size:clamp(18px,1.6vw,22px);max-width:560px;color:#e6e0d6}
+.hero .ctas{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.poles-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.poles-chips span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--lined);padding:8px 12px;color:#d8d1c6}
+.hero .loc{position:absolute;top:96px;right:var(--pad);z-index:2;font-size:12px;letter-spacing:.3em;font-weight:700;color:#bdb5a8}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:34px var(--pad) 34px 0}
+.stats div+div{padding-left:28px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:'Archivo Black';font-size:clamp(40px,5vw,68px);letter-spacing:-.03em;line-height:1}
+.stats b sup{color:var(--acc);font-size:.5em}
+.stats span{font-size:14px;color:#5c574f}
+
+/* section head */
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sh h2{font-size:clamp(44px,6.4vw,96px);margin-top:14px}
+.sh p{font-size:19px;color:#4a463f;max-width:520px;justify-self:end}
+.dark .sh p{color:#c9c2b6}
+
+/* poles */
+.poles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pole{padding:34px 28px 40px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;cursor:pointer;transition:background .25s}
+.pole+.pole{padding-left:28px}
+.pole:last-child{border-right:0}
+.pole:hover{background:rgba(255,90,31,.06)}
+.pole .n{font-family:'Archivo Black';color:var(--acc);font-size:15px}
+.pole h3{font-family:'Archivo Black';font-weight:400;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.02}
+.pole h3 .ser{display:block;font-size:.8em;color:var(--mute);margin-top:4px}
+.pole ul{list-style:none;font-size:15px;color:#3e3a34}
+.pole li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.pole li::before{content:"";width:6px;height:6px;background:var(--acc);margin-top:9px;flex:none}
+.pole .go{margin-top:auto;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pole .go::after{content:" →";color:var(--acc)}
+
+/* work */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{padding:11px 18px;border:1px solid var(--lined);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfc8bc;transition:.2s}
+.filters button:hover{border-color:var(--bone);color:var(--bone)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters button small{opacity:.6;margin-left:6px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{grid-column:span 4;position:relative;cursor:pointer;overflow:hidden;background:#1d1c1a}
+.card.w{grid-column:span 8}
+.card.h{grid-column:span 6}
+.card{aspect-ratio:4/3}
+.card.w{aspect-ratio:auto}
+.card.h{aspect-ratio:16/10}
+.card .im{position:absolute;inset:0;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.card:hover .im img{transform:scale(1.045)}
+.card .cap{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(10,10,9,.92));color:var(--bone)}
+.card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--acc);color:#fff;padding:5px 8px;margin-bottom:10px}
+.card h4{font-family:'Archivo Black';font-weight:400;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.015em;line-height:1.05}
+.card p{font-size:13.5px;color:#cbc4b8;margin-top:6px}
+.card .cnt{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;background:rgba(17,17,16,.75);color:var(--bone);padding:6px 9px;letter-spacing:.06em}
+.card.hide{display:none}
+
+/* films */
+.reel{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden;margin-bottom:22px}
+.reel img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s}
+.reel:hover img{opacity:.9}
+.play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--acc);display:grid;place-items:center;transition:transform .25s}
+.play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.reel:hover .play,.film:hover .play{transform:scale(1.08)}
+.reel .rc{position:absolute;left:28px;bottom:24px;color:var(--bone)}
+.reel .rc h4{font-family:'Archivo Black';font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.film{cursor:pointer}
+.film .fi{position:relative;aspect-ratio:16/9;overflow:hidden;background:#222}
+.film .fi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.film:hover .fi img{transform:scale(1.05)}
+.film .play{width:46px;height:46px;margin:-23px 0 0 -23px}
+.film .play::after{border-left-width:13px;border-top-width:8px;border-bottom-width:8px;margin-left:3px}
+.film b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-top:12px}
+.film span{font-size:15px;font-weight:500}
+.verts{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
+.verts .fi{aspect-ratio:9/16}
+.more{margin-top:34px;text-align:center}
+
+/* refs */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;white-space:nowrap}
+.marq .row{display:inline-flex;gap:48px;animation:mq 70s linear infinite;padding-right:48px}
+.marq .row span{font-family:'Archivo Black';font-size:clamp(24px,3vw,40px);letter-spacing:-.02em;color:#2a2825}
+.marq .row span::after{content:"•";color:var(--acc);margin-left:48px}
+@keyframes mq{to{transform:translateX(-100%)}}
+.marq:hover .row{animation-play-state:paused}
+.refgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.refgrid span{border:1px solid var(--line);padding:9px 14px;font-size:14px;font-weight:500}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:30px 26px 34px;border-left:1px solid var(--lined)}
+.step:first-child{border-left:0;padding-left:0}
+.step b{font-family:'Archivo Black';font-size:56px;color:var(--acc);line-height:1;display:block;margin-bottom:18px}
+.step h4{font-family:'Archivo Black';font-weight:400;font-size:24px;letter-spacing:-.01em;margin-bottom:10px}
+.step p{color:#bdb6aa;font-size:15.5px}
+
+/* contact */
+.contact{position:relative;overflow:hidden}
+.contact h2{font-size:clamp(52px,9vw,150px)}
+.cgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;margin-top:50px;align-items:start}
+.clist a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--lined);padding:20px 0;transition:color .2s}
+.clist a:last-child{border-bottom:1px solid var(--lined)}
+.clist a:hover{color:var(--acc)}
+.clist small{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9d968a}
+.clist strong{font-size:clamp(18px,2vw,26px);font-weight:500}
+.cbox{background:#1c1b19;padding:34px}
+.cbox h4{font-family:'Archivo Black';font-weight:400;font-size:26px;margin-bottom:8px}
+.cbox p{color:#bdb6aa;font-size:15px;margin-bottom:20px}
+.cbox label{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9d968a;margin:14px 0 6px}
+.cbox input,.cbox select,.cbox textarea{width:100%;background:transparent;border:1px solid var(--lined);color:var(--bone);font:inherit;font-size:15px;padding:12px}
+.cbox select option{color:#111}
+.cbox textarea{min-height:96px;resize:vertical}
+.cbox .btn{margin-top:20px;width:100%;justify-content:center}
+footer{background:var(--ink);color:#8f887c;font-size:13px;padding:26px 0;border-top:1px solid var(--lined)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--bone)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.97);display:none;flex-direction:column;color:var(--bone)}
+.lb.on{display:flex}
+.lb .top{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);gap:20px}
+.lb .top h5{font-family:'Archivo Black';font-weight:400;font-size:20px}
+.lb .top .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:800}
+.lb .x{font-size:34px;line-height:1;width:44px;height:44px}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 70px}
+.lb .stage img,.lb .stage video{max-width:100%;max-height:100%;object-fit:contain}
+.lb .stage video{width:min(100%,1400px);background:#000}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:1px solid var(--lined);font-size:22px;display:grid;place-items:center}
+.lb .nav:hover{background:var(--acc);border-color:var(--acc)}
+.lb .prev{left:12px}.lb .next{right:12px}
+.lb .bot{padding:14px var(--pad) 20px;display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#bdb6aa}
+.lb .thumbs{display:flex;gap:6px;overflow-x:auto;max-width:70%}
+.lb .thumbs img{height:48px;width:72px;object-fit:cover;opacity:.45;cursor:pointer;flex:none}
+.lb .thumbs img.on{opacity:1;outline:2px solid var(--acc)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .links{display:none;position:fixed;inset:64px 0 auto 0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:24px var(--pad) 30px;gap:18px;font-size:18px}
+  .links.open{display:flex}
+  .burger{display:block}
+  .hero .lead,.sh,.cgrid{grid-template-columns:1fr}
+  .sh p{justify-self:start}
+  .hero .ctas{justify-content:flex-start}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .poles{grid-template-columns:repeat(2,1fr)}
+  .pole:nth-child(2){border-right:0}
+  .pole:nth-child(3){padding-left:0}
+  .pole:nth-child(n+3){border-top:1px solid var(--line)}
+  .card,.card.w,.card.h{grid-column:span 6}
+  .card.w,.card.h{aspect-ratio:4/3}
+  .films{grid-template-columns:repeat(2,1fr)}
+  .verts{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(3){border-left:0;padding-left:0}
+  .lb .stage{padding:0 8px}
+  .lb .nav{background:rgba(17,17,16,.7)}
+  .lb .thumbs{display:none}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .card,.card.w,.card.h{grid-column:span 12}
+  .poles{grid-template-columns:1fr}
+  .pole,.pole+.pole{padding:28px 0;border-right:0}
+  .pole+.pole{border-top:1px solid var(--line)}
+  .films{grid-template-columns:1fr 1fr;gap:12px}
+  .verts{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .step,.step:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--lined)}
+  .hero .loc{display:none}
+  .logo .nm{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo" aria-label="Fadel Crea Consulting, accueil"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<span class="dot">.</span><em>Consulting</em></span></a>
+  <div class="links" id="links">
+    <a href="#poles">Nos pôles</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#films">Films</a>
+    <a href="#references">Références</a>
+    <a href="#methode">Méthode</a>
+    <a href="#contact" class="btn">Demander un devis</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<header class="hero" id="top">
+  <img src="../img/tif_4170.webp" alt="Couverture du Tourism & Investment Forum à Dakar par Fadel Crea Consulting">
+  <div class="loc">DAKAR — SÉNÉGAL</div>
+  <div class="wrap">
+    <div class="kick" style="color:#cfc7ba">Agence de communication 360°</div>
+    <h1 class="blk">Fadel<br>Crea<span class="dot">.</span><span class="ser">Consulting</span></h1>
+    <div class="lead">
+      <div>
+        <p>De l’idée à l’événement : nous concevons, imprimons, filmons et diffusons la communication des institutions, des entreprises et des marques en Afrique de l’Ouest.</p>
+        <div class="poles-chips"><span>Communication</span><span>Impression</span><span>Communication digitale</span><span>Événementiel</span></div>
+      </div>
+      <div class="ctas">
+        <a href="#realisations" class="btn ghost">Voir nos réalisations</a>
+        <a href="#contact" class="btn">Parlons de votre projet →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div><b>40<sup>+</sup></b><span>institutions, entreprises et marques accompagnées</span></div>
+    <div><b>65<sup>+</sup></b><span>films et vidéos produits et montés</span></div>
+    <div><b>360<sup>°</sup></b><span>couverture événementielle : photo, vidéo, print</span></div>
+    <div><b>3</b><span>pays : Sénégal, Côte d’Ivoire, Guinée</span></div>
+  </div>
+</div>
+
+<section id="poles">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">01 — Nos pôles</div><h2 class="blk">Quatre métiers,<br>un seul interlocuteur<span class="dot">.</span></h2></div>
+      <p>Une même équipe pilote votre image du concept à la livraison : cohérence de marque, délais tenus, un seul devis.</p>
+    </div>
+    <div class="poles reveal">
+      <div class="pole" data-go="com"><span class="n">01</span><h3>Communication<span class="ser">& identité visuelle</span></h3>
+        <ul><li>Stratégie & conseil en communication</li><li>Logos & chartes graphiques</li><li>Affiches & campagnes</li><li>Direction artistique</li></ul><span class="go">Voir les projets</span></div>
+      <div class="pole" data-go="print"><span class="n">02</span><h3>Impression<span class="ser">& signalétique</span></h3>
+        <ul><li>Bâches, kakémonos, roll-ups</li><li>Photocalls & fonds de scène</li><li>Magazines, dépliants, papeterie</li><li>Goodies & objets promotionnels</li></ul><span class="go">Voir les projets</span></div>
+      <div class="pole" data-go="digital"><span class="n">03</span><h3>Communication digitale<span class="ser">& vidéo</span></h3>
+        <ul><li>Films institutionnels & spots</li><li>Reels & formats verticaux</li><li>Visuels réseaux sociaux</li><li>Drone, montage & étalonnage</li></ul><span class="go">Voir les projets</span></div>
+      <div class="pole" data-go="event"><span class="n">04</span><h3>Événementiel<span class="ser">couverture 360°</span></h3>
+        <ul><li>Forums, salons & cérémonies</li><li>Photo & vidéo en direct</li><li>Habillage & scénographie</li><li>Aftermovies livrés vite</li></ul><span class="go">Voir les projets</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" class="dark">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">02 — Réalisations</div><h2 class="blk">Ce que nous<br>avons livré<span class="dot">.</span></h2></div>
+      <p>Une sélection de projets récents pour l’ITA (Italian Trade Agency), le FONSIS, le Groupe ALM, la Ville de Thiès, DP World et d’autres. Cliquez sur un projet pour voir toutes les images.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="films" class="dark" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">03 — Films</div><h2 class="blk">La vidéo<br>qui fait parler<span class="dot">.</span></h2></div>
+      <p>Films institutionnels, aftermovies, spots et formats réseaux sociaux : tournés, montés et étalonnés par notre équipe.</p>
+    </div>
+    <div class="reel reveal" id="reel"><img src="../video/showreel-sfn-2026.jpg" alt="Showreel 2026"><span class="play"></span><div class="rc"><div class="kick" style="color:var(--acc)">Showreel 2026</div><h4>Deux minutes pour nous découvrir</h4></div></div>
+    <div class="films" id="films-grid"></div>
+    <div class="kick" style="margin-top:56px">Formats verticaux · Reels & réseaux sociaux</div>
+    <div class="verts" id="verts"></div>
+    <div class="more"><button class="btn ghost" id="morefilms">Voir plus de films</button></div>
+  </div>
+</section>
+
+<section id="references">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">04 — Références</div><h2 class="blk">Ils nous font<br>confiance<span class="dot">.</span></h2></div>
+      <p>Ambassades, agences de coopération, établissements publics, groupes privés et marques grand public.</p>
+    </div>
+  </div>
+  <div class="marq"><div class="row" id="mq1"></div><div class="row" id="mq2" aria-hidden="true"></div></div>
+  <div class="wrap"><div class="refgrid" id="refgrid"></div></div>
+</section>
+
+<section id="methode" class="dark">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div><div class="kick">05 — Méthode</div><h2 class="blk">Simple, rapide,<br>maîtrisé<span class="dot">.</span></h2></div>
+      <p>Un process clair, du premier échange à la livraison des fichiers, avec un interlocuteur unique.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><b>01</b><h4>Brief</h4><p>On écoute votre besoin, votre public et vos délais. Devis clair sous 24 h.</p></div>
+      <div class="step"><b>02</b><h4>Concept</h4><p>Pistes créatives, maquettes et plan de tournage validés avec vous.</p></div>
+      <div class="step"><b>03</b><h4>Production</h4><p>Design, impression, tournage et couverture sur site par notre équipe.</p></div>
+      <div class="step"><b>04</b><h4>Livraison</h4><p>Fichiers HD, supports imprimés et formats réseaux prêts à publier.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="dark contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="kick">06 — Contact</div>
+    <h2 class="blk" style="margin-top:14px">Parlons de<br>votre projet<span class="dot">.</span></h2>
+    <div class="cgrid">
+      <div class="clist">
+        <a href="https://wa.me/221781686284" target="_blank" rel="noopener"><small>WhatsApp</small><strong>+221 78 168 62 84</strong></a>
+        <a href="tel:+221781686284"><small>Téléphone</small><strong>+221 78 168 62 84</strong></a>
+        <a href="mailto:creafadel@gmail.com"><small>E-mail</small><strong>creafadel@gmail.com</strong></a>
+        <a href="https://www.instagram.com/fadelcreaevens/" target="_blank" rel="noopener"><small>Instagram</small><strong>@fadelcreaevens</strong></a>
+        <a href="../" target="_blank"><small>Direction artistique</small><strong>Serigne Fallou Niang, DG</strong></a>
+      </div>
+      <form class="cbox" id="devis">
+        <h4>Demande de devis</h4>
+        <p>Remplissez ces champs : votre demande s’ouvre directement dans WhatsApp.</p>
+        <label for="f-nom">Nom & structure</label><input id="f-nom" required placeholder="Ex. Awa Diop, Société X">
+        <label for="f-pole">Besoin</label>
+        <select id="f-pole"><option>Communication & identité visuelle</option><option>Impression & signalétique</option><option>Communication digitale & vidéo</option><option>Couverture événementielle 360°</option><option>Plusieurs pôles</option></select>
+        <label for="f-date">Date / délai</label><input id="f-date" placeholder="Ex. salon le 12 mars">
+        <label for="f-msg">Votre projet</label><textarea id="f-msg" placeholder="Quelques mots sur le projet"></textarea>
+        <button class="btn" type="submit">Envoyer sur WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Fadel Crea Consulting · Dakar, Sénégal</span><span>Communication · Impression · Communication digitale · Événementiel</span></div></footer>
+
+<a class="wa" href="https://wa.me/221781686284" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="top"><div><div class="k" id="lbk"></div><h5 id="lbt"></h5></div><button class="x" id="lbx" aria-label="Fermer">×</button></div>
+  <div class="stage" id="lbs"><button class="nav prev" id="lbp" aria-label="Précédent">←</button><button class="nav next" id="lbn" aria-label="Suivant">→</button></div>
+  <div class="bot"><span id="lbd"></span><div class="thumbs" id="lbth"></div></div>
+</div>
+
+<script>
+const I = n => '../img/' + n + '.webp';
+const POLES = {com:'Communication', print:'Impression', digital:'Digital', event:'Événementiel'};
+// [pole, kicker, title, text, images, layout]  layout: w = wide, h = half
+const P = [
+  ['event','ITA · Noom Hôtel Dakar · 2026','Mission Infrastructures','Couverture complète de la Mission Infrastructures Italie – Afrique de l’Ouest (1ᵉʳ – 2 octobre 2026) : photo, vidéo, bâche et photocall.',['m_group','m_speech','m_panel','m_b2b','m_cibus','m_100ans','n_bache','n_photocall-1'],'w'],
+  ['event','TIF Africa · Dakar 2026','Tourism & Investment Forum','Lancement du forum au King Fahd Palace : discours officiels, panels et ferveur du public, couverts en photo.',['tif_4170','tif_3873','tif_4033','tif_4262','tif_4336','tif_3900','tif_4331','tif_4173'],''],
+  ['event','ITA — Italian Trade Agency','Forum Sénégal-Italie','Forum entrepreneurial au Noom Hôtel Dakar : couverture 360° photo, vidéo et supports imprimés.',['x_forum','co1','co4'],''],
+  ['event','ITA — Pavillon italien','Senepack 2025','12ᵉ salon international de l’emballage, CICAD Diamniadio : stands, inauguration et supports.',['x_senepack','n_senepack'],''],
+  ['event','Groupe ALM','Africa Supply Chain Awards','2ᵉ édition, King Fahd Palace : cérémonie, film d’ouverture et magazine spécial.',['x_asca','n_mag5','n_mag1','n_mag2','n_mag3','n_mag4'],''],
+  ['event','ITA — Italian Trade Agency','Lab Innova for Africa','Programme d’innovation Luca Attanasio : interviews, ateliers et certificats.',['x_labinnova'],''],
+  ['event','ITA — Italian Trade Agency','Fieravicola 2025','Présentation du salon de l’aviculture de Rimini au Radisson Blu Dakar.',['x_fiera','af3'],''],
+  ['event','ITA — Pavillon italien','Siagro 2024','Salon international des industries agroalimentaires, CICES Dakar.',['p-063'],''],
+  ['event','CVL International','10 ans de CVL','Anniversaire de l’entreprise : interviews, portraits, photocall et soirée.',['x_cvl','n_cvl'],'h'],
+  ['event','Shop Me Away','10 ans de la marque','Reportage, prises de parole, photocall et photo de groupe.',['p-065','n_shopme'],'h'],
+  ['event','Ambassade de Guinée','Fête de l’indépendance','Réception officielle à Dakar : discours, invités et moments forts.',['g_1554','g_1589'],''],
+  ['event','Événementiel & corporate','Capter l’instant','Conférences, cérémonies et rencontres professionnelles.',['p-054','p-045','p-049','p-046','p-052','p-050'],''],
+  ['event','Scène & spectacle','Galas & concerts','Concerts, galas et concours : l’émotion en conditions de lumière difficiles.',['sc_carpet','sc_white','sc_youssou','p-062','p-060','p-061'],''],
+
+  ['print','Oyass Capital · FONSIS · KfW','Signalétique de scène','Kakémono, fond de scène et bâche partenaires pour le lancement d’Oyass Capital, et visuel pour l’hôpital Le Dantec.',['oy_scene','oy_kakemono','oy_bache','oy_dantec'],'w'],
+  ['print','ITA — 100 ans · 1926-2026','Cent ans d’ITA','Bâche, kakémono 80 × 200 cm et papeterie institutionnelle pour Abidjan et Dakar.',['n_100ans','n_kakemono','n_papeterie'],''],
+  ['print','ITA — Supports événementiels','Arches, backdrops & roll-ups','Backdrop, arches d’entrée, roll-ups et dépliants pour le Forum Sénégal-Italie, Sencon et Fieravicola.',['co4','co1','co3','co2','co5','co6'],''],
+  ['print','ITA — Objets promotionnels','Goodies & impression','Sacs, porte-clés, tote bags, beach flags, mugs et tapis de souris.',['im1','im3','im2','im4','im5','im6'],''],
+  ['print','Habillage événementiel','Photocalls','Bâches photocall pour CVL International, Shop Me Away et le Forum Sénégal-Italie.',['n_cvl','n_shopme','n_bache','n_photocall-1'],''],
+  ['print','Africa Supply Chain Magazine','Édition & mise en page','Hors-séries et numéros du magazine du Groupe ALM : couverture, sommaire, dossiers et pages partenaires.',['mg01','mg02','mg03','mg04','mg05','mg06','mg07','mg08','mg09','mg10','mg11'],'h'],
+  ['print','Africa Supply Chain Magazine · N°2','Spécial Awards','Portraits des lauréats, reportage de la soirée et page des gagnants.',['n_mag1','n_mag2','n_mag3','n_mag4','n_mag5'],'h'],
+
+  ['com','ITA — Pavillons italiens · 2026','Campagnes de salons','Affiches des pavillons italiens : Senepack, Agrofood Abidjan, Fieravicola, Siagro, Archibat et Sencon.',['n_senepack','n_agrofood','af1','af2','af3','af4','af5','af6'],'w'],
+  ['com','Groupe ALM · 2023 – 2024','Africa Supply Chain','Affiches des Awards et des Africa Supply Chain Leaders : invitation, lauréats, programme.',['ev_asca24','ev_asca23','ev_asca23w','ev_ascl_conf','ev_ascl_why'],''],
+  ['com','Identité visuelle','Logotypes','Des marques pensées pour être reconnues : associations, entreprises, événements.',['logo0','logo1','logo2','logo3','logo4','logo5','logo6','logo7'],''],
+  ['com','Print & social media','Affiches événementielles','Affiches et visuels de communication pour événements et marques.',['c08_00','c07_01','c08_01','c08_05','c11_03','c07_04','c08_07','c11_05','c08_03','c07_02','c11_04','c07_06'],''],
+  ['com','Design 3D','Rendus & visualisation','Architecture, intérieurs et environnements en 3D pour présenter un projet avant sa réalisation.',['c12_00','c12_04','c12_01','c12_03','c12_02','c12_05','c12_06','c12_07'],''],
+
+  ['digital','Campagnes digitales','Visuels de marque','Contenus et campagnes pour les réseaux sociaux.',['c08_02','c07_03','c09_00','c09_04','c09_05','c11_06','c09_07'],''],
+  ['digital','Produit & beauté','Salim Cosmetics','Packshots de gamme pour une marque de soins : contenus prêts pour le e-commerce et les réseaux.',['pr_salim1','pr_salim2','pr_salim3'],''],
+  ['digital','Produit & food','Kadi × Dakar Night Market','Shooting de l’huile d’arachide Kadi : packshot en situation, plateau et portrait du chef.',['n_kadi3','n_kadi1','n_kadi2'],''],
+  ['digital','Hôtellerie & lifestyle','Espaces qui donnent envie','Chambres, bars et rooftops photographiés pour les sites et réseaux des établissements.',['p-038','p-037','p-036','p-040','p-039'],'h'],
+  ['digital','Portraits officiels','ITA & Ambassade d’Italie','Portraits institutionnels pour la communication officielle et la presse.',['pi_ita1','pi_ita2','pi_amb1','pi_amb2','pi_amb3'],'h'],
+];
+// films: [slug, client, title]
+const F = [
+  ['dp-world-diamniadio','DP World','Diamniadio, octobre 2026'],
+  ['ita-sencon-2026','ITA','Sencon 2026, pavillon italien'],
+  ['anacim-aviation','ANACIM','Film institutionnel aviation civile'],
+  ['fonsis-le-dantec','FONSIS','Hôpital Aristide Le Dantec'],
+  ['thies-feux-tricolores','Ville de Thiès','60 ans après, Thiès a ses feux tricolores'],
+  ['air-transat','Air Transat','Film 4K, juin 2026'],
+  ['cvl-10-ans','CVL International','10 ans de l’entreprise'],
+  ['ita-senepack','ITA','Senepack 2025, pavillon italien'],
+];
+const F2 = [
+  ['ita-forum','ITA','Forum Sénégal-Italie'],['dp-world-mangroves','DP World','Mangroves Day 2026'],
+  ['guinee-independance-2026','Ambassade de Guinée','Indépendance 2026'],['ads-corridor','ADS','Corridor Praia-Dakar-Abidjan'],
+  ['socomaf-130-ans','Socomaf','130 ans d’histoire'],['sgs-banque-patrimoniale','SGS','Lancement de la Banque Patrimoniale'],
+  ['giz','GIZ','Film institutionnel'],['trust-africa','Trust Africa','Film'],
+  ['shop-me-away-10-ans','Shop Me Away','10 ans de la marque'],['aspt-spot-2024','ASPT','Spot publicitaire 2024'],
+  ['docteur-sett','Docteur Sett','Film corporate'],['bio24','Bio 24','Film de marque'],
+  ['dakar-restaurant-week','Dakar Restaurant Week','Édition 2024'],['incom-1-minute','INCOM','La soirée en 1 minute'],
+  ['thies-randonnee','Ville de Thiès','Randonnée des anciens du lycée Malick Sy'],['salon-honneur','AIBD','Salon d’honneur'],
+  ['ita-fieravicola','ITA','Fieravicola, Radisson Blu Dakar'],['ita-siagro-2024','ITA','Siagro 2024'],
+  ['joj-dakar-2026','JOJ Dakar 2026','Montage vidéo'],['terou-bi-drone','Terou Bi','Prises de vue aériennes'],
+  ['dakar-vue-du-ciel','Drone','Dakar vue du ciel'],['hexagones-portfolio-2026','Hexagones','Film portfolio 2026'],
+  ['fonsis-oyass','FONSIS','Cérémonie Oyass Capital'],['alm-leaders-day1','Groupe ALM','Africa Supply Chain Leaders'],
+];
+const V = [
+  ['ita-mission-infrastructures','ITA','Mission Infrastructures'],['senautoroute-linguema','SENAUTOROUTE','Format réseaux sociaux'],
+  ['2as-reel','2AS','Reel aéroport Blaise Diagne'],['air-transat-vertical','Air Transat','Format vertical'],['go-and-fun','Go and Fun','Format vertical'],
+];
+const R = ['ITA — Italian Trade Agency','Ambassade d’Italie','Ambassade de Guinée','FONSIS','DP World','Air Transat','ANACIM','AIBD','2AS','Autoroute du Sénégal','ONAS','GIZ','Oyass Capital','Ville de Thiès','Groupe ALM','Africa Supply Chain Awards','TIF Africa','JOJ Dakar 2026','CVL International','Shop Me Away','Socomaf','SGS','Trust Africa','Promovilles','BRII','AIMAC','INCOM','ASPT','Terou Bi','Senepack','Siagro','Fieravicola','Lab Innova for Africa','Bio 24','Docteur Sett','Kadi','Dakar Night Market','Dakar Restaurant Week','Salim Cosmetics','Game Hub Sénégal','Hexagones','Yéen Kids Académie','Movimpik','Eaux Baobab','WE FUND','G-Field Data Services','Thiès Fashion Show'];
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// filters + grid
+let cur = 'all';
+const counts = {all:P.length}; P.forEach(p => counts[p[0]] = (counts[p[0]]||0)+1);
+$('#filters').innerHTML = [['all','Tous'],['com','Communication'],['print','Impression'],['digital','Communication digitale'],['event','Événementiel']]
+  .map(([k,l]) => `<button data-f="${k}" class="${k==='all'?'on':''}">${l}<small>${counts[k]}</small></button>`).join('');
+$('#grid').innerHTML = P.map((p,i) => `<article class="card ${p[5]}" data-p="${p[0]}" data-i="${i}">
+  <div class="im"><img loading="lazy" src="${I(p[4][0])}" alt="${esc(p[2])}"></div>
+  ${p[4].length>1?`<span class="cnt">${p[4].length} images</span>`:''}
+  <div class="cap"><span class="tag">${POLES[p[0]]}</span><h4>${esc(p[2])}</h4><p>${esc(p[1])}</p></div></article>`).join('');
+function filt(k){
+  cur = k;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.f===k));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', k!=='all' && c.dataset.p!==k));
+}
+$('#filters').onclick = e => { const b = e.target.closest('button'); if (b) filt(b.dataset.f); };
+document.querySelectorAll('.pole').forEach(p => p.onclick = () => { filt(p.dataset.go); $('#realisations').scrollIntoView(); });
+$('#grid').onclick = e => { const c = e.target.closest('.card'); if (!c) return; const p = P[+c.dataset.i];
+  openLB(p[4].map(n => ({img:I(n)})), 0, POLES[p[0]]+' · '+p[1], p[2], p[3]); };
+
+// films
+const film = (f, v) => `<div class="film" data-s="${f[0]}" data-c="${esc(f[1])}" data-t="${esc(f[2])}"><div class="fi"><img loading="lazy" src="../video/${f[0]}.jpg" alt="${esc(f[1]+' — '+f[2])}"><span class="play"></span></div><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div>`;
+$('#films-grid').innerHTML = F.map(f => film(f)).join('');
+$('#verts').innerHTML = V.map(f => film(f)).join('');
+let shown = 0;
+$('#morefilms').onclick = () => { const add = F2.slice(shown, shown+8); shown += 8;
+  $('#films-grid').insertAdjacentHTML('beforeend', add.map(f => film(f)).join(''));
+  if (shown >= F2.length) $('#morefilms').remove(); };
+document.addEventListener('click', e => { const f = e.target.closest('.film'); if (!f) return;
+  const all = [...document.querySelectorAll('.film')]; const list = all.map(x => ({vid:x.dataset.s, k:x.dataset.c, t:x.dataset.t}));
+  openLB(list, all.indexOf(f), null, null, null, true); });
+$('#reel').onclick = () => openLB([{vid:'showreel-sfn-2026', k:'Showreel', t:'Showreel 2026'}], 0, null, null, null, true);
+
+// references
+const mq = R.map(r => `<span>${esc(r)}</span>`).join('');
+$('#mq1').innerHTML = mq; $('#mq2').innerHTML = mq;
+$('#refgrid').innerHTML = R.map(r => `<span>${esc(r)}</span>`).join('');
+
+// lightbox
+let L = [], li = 0, lbMeta = {};
+function openLB(list, i, k, t, d, isVid){ L = list; li = i; lbMeta = {k, t, d, isVid}; $('#lb').classList.add('on'); document.body.style.overflow='hidden'; drawLB();
+  $('#lbth').innerHTML = isVid || L.length<2 ? '' : L.map((x,j) => `<img src="${x.img}" data-j="${j}" alt="">`).join(''); markTh(); }
+function drawLB(){ const s = $('#lbs'); s.querySelectorAll('img,video').forEach(x => x.remove()); const it = L[li];
+  if (it.vid){ const v = document.createElement('video'); v.src = '../video/'+it.vid+'.mp4'; v.poster = '../video/'+it.vid+'.jpg'; v.controls = true; v.autoplay = true; v.playsInline = true; s.prepend(v);
+    $('#lbk').textContent = it.k; $('#lbt').textContent = it.t; $('#lbd').textContent = (li+1)+' / '+L.length; }
+  else { const im = document.createElement('img'); im.src = it.img; im.alt = lbMeta.t||''; s.prepend(im);
+    $('#lbk').textContent = lbMeta.k; $('#lbt').textContent = lbMeta.t; $('#lbd').textContent = (L.length>1?(li+1)+' / '+L.length+' — ':'')+lbMeta.d; }
+  $('#lbp').style.display = $('#lbn').style.display = L.length>1 ? '' : 'none'; markTh(); }
+function markTh(){ document.querySelectorAll('#lbth img').forEach((x,j) => x.classList.toggle('on', j===li)); }
+function step(n){ li = (li+n+L.length)%L.length; drawLB(); }
+function closeLB(){ $('#lb').classList.remove('on'); $('#lbs').querySelectorAll('img,video').forEach(x => x.remove()); document.body.style.overflow=''; }
+$('#lbx').onclick = closeLB; $('#lbp').onclick = () => step(-1); $('#lbn').onclick = () => step(1);
+$('#lbth').onclick = e => { if (e.target.dataset.j){ li = +e.target.dataset.j; drawLB(); } };
+$('#lbs').onclick = e => { if (e.target.id==='lbs') closeLB(); };
+document.addEventListener('keydown', e => { if (!$('#lb').classList.contains('on')) return;
+  if (e.key==='Escape') closeLB(); if (e.key==='ArrowLeft') step(-1); if (e.key==='ArrowRight') step(1); });
+let tx = 0; $('#lbs').addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+$('#lbs').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx)>50 && L.length>1 && !L[li].vid) step(dx<0?1:-1); });
+
+// form → WhatsApp
+$('#devis').onsubmit = e => { e.preventDefault();
+  const m = `Bonjour Fadel Crea Consulting,\nNom / structure : ${$('#f-nom').value}\nBesoin : ${$('#f-pole').value}\nDate / délai : ${$('#f-date').value}\nProjet : ${$('#f-msg').value}`;
+  window.open('https://wa.me/221781686284?text='+encodeURIComponent(m), '_blank'); };
+
+// nav
+const nav = $('#nav'); const onS = () => nav.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onS, {passive:true}); onS();
+$('#burger').onclick = () => $('#links').classList.toggle('open');
+$('#links').onclick = e => { if (e.target.tagName==='A') $('#links').classList.remove('open'); };
+$('#yr').textContent = new Date().getFullYear();
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+</script>
+</body>
+</html>
