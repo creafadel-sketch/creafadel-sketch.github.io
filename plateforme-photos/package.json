@@ -1,0 +1,13 @@
+{
+  "name": "fadelcrea-photos",
+  "private": true,
+  "description": "Fadel Crea · Photos — vente de photos d'événement (Cloudflare Workers + R2 + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute fadelcrea-photos --remote --file schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

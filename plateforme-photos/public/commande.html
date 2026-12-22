@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Ma commande · Fadel Crea Photos</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.oh{background:var(--ink);color:var(--bone);padding:clamp(34px,6vw,70px) 0}
+.oh h1{font-size:clamp(32px,6vw,64px)}
+.big{font-family:'Archivo Black';font-size:clamp(40px,8vw,72px);letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,50px);margin-top:30px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:'Archivo Black';color:var(--acc);font-size:22px;min-width:30px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:5px}
+.mini img{aspect-ratio:1;object-fit:cover;width:100%}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dl .it{background:var(--card);border:1px solid var(--line)}
+.dl .it .ph{aspect-ratio:4/3;background:#ddd6ca center/cover}
+.dl .it a{display:block;text-align:center;padding:10px;font-weight:700;font-size:14px;color:var(--acc)}
+.dl .it a.done{color:var(--ok)}
+.copy{display:flex;gap:6px;margin-top:10px}
+.copy input{flex:1;min-width:0;font-size:13px;padding:9px}
+.num{font-family:'Archivo Black';font-size:22px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<em>Photos</em></span></a>
+  <nav><a href="/#retrouver">Ma commande</a><a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">L'agence</a></nav>
+</div></header>
+<main>
+<div id="loading" class="wrap" style="padding:80px 0;text-align:center">Chargement…</div>
+<div id="nf" class="wrap hide" style="padding:90px 0;text-align:center"><h1 class="blk" style="font-size:34px">Commande introuvable<span class="dot">.</span></h1><p class="muted" style="margin-top:10px">Vérifiez le lien, ou retrouvez votre commande avec sa référence et votre numéro.</p><a class="btn" style="margin-top:20px" href="/#retrouver">Retrouver ma commande</a></div>
+
+<div id="ord" class="hide">
+  <div class="oh"><div class="wrap">
+    <div class="kick" style="color:#9d968a" id="oKick"></div>
+    <h1 class="blk" style="margin-top:12px" id="oTitle"></h1>
+    <p style="margin-top:12px;color:#d6cfc3" id="oSub"></p>
+  </div></div>
+
+  <div class="wrap">
+    <div id="pending" class="cols hide">
+      <div>
+        <div class="kick">Montant à payer</div>
+        <div class="big" id="pAmount" style="margin-top:8px"></div>
+        <p style="margin-top:8px">Référence à indiquer : <span class="num" id="pRef"></span></p>
+        <div class="step"><div class="n">1</div><div style="flex:1">
+          <b>Payez avec Wave ou Orange Money</b>
+          <div id="payWave" style="margin-top:10px"></div>
+          <div id="payManual" class="muted" style="margin-top:10px;font-size:15px"></div>
+        </div></div>
+        <div class="step"><div class="n">2</div><div style="flex:1">
+          <b>Prévenez-nous</b>
+          <p class="muted" style="font-size:15px;margin:4px 0 10px">Envoyez la référence et la capture du paiement sur WhatsApp. Vos photos sont débloquées dès la confirmation.</p>
+          <a class="btn ink" id="waBtn" target="_blank" rel="noopener">J'ai payé · prévenir sur WhatsApp</a>
+        </div></div>
+        <div class="step" style="border:0"><div class="n">3</div><div style="flex:1">
+          <b>Téléchargez vos photos HD</b>
+          <p class="muted" style="font-size:15px;margin-top:4px">Cette page se met à jour toute seule dès que le paiement est confirmé.</p>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="kick">Vos photos (aperçus)</div>
+        <div class="mini" id="pMini" style="margin-top:12px"></div>
+        <div class="kick" style="margin-top:20px">Gardez ce lien</div>
+        <div class="copy"><input class="in" id="link" readonly><button class="btn sm ink" id="copyBtn">Copier</button></div>
+        <p class="muted" style="font-size:13px;margin-top:8px">Ou retrouvez la commande plus tard avec sa référence et votre numéro de téléphone.</p>
+      </div>
+    </div>
+
+    <div id="paid" class="hide" style="margin-top:30px">
+      <div class="row" style="justify-content:space-between">
+        <div><div class="kick">Haute qualité, sans filigrane</div><h2 class="blk" style="font-size:clamp(26px,4vw,40px);margin-top:8px">Vos photos sont prêtes<span class="dot">.</span></h2></div>
+        <button class="btn" id="allBtn">Tout télécharger</button>
+      </div>
+      <p class="muted" style="margin:10px 0 20px;font-size:14px" id="expNote"></p>
+      <div class="dl" id="dl"></div>
+    </div>
+
+    <div id="cancelled" class="hide card" style="margin-top:30px">Cette commande a été annulée. Contactez-nous sur WhatsApp si c'est une erreur.</div>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© Fadel Crea Consulting · Dakar, Sénégal</span>
+  <span><a href="https://wa.me/221781686284" target="_blank" rel="noopener">WhatsApp +221 78 168 62 84</a> · <a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">fadelcrea</a></span>
+</div></footer>
+<script src="/common.js"></script>
+<script>
+const ref = location.pathname.split('/')[2] || '';
+const k = new URLSearchParams(location.search).get('k') || '';
+let D = null, timer = null;
+async function load(silent) {
+  try { D = await api(`/api/order/${ref}?k=${encodeURIComponent(k)}`); }
+  catch (e) { if (!silent) { $('#loading').classList.add('hide'); $('#nf').classList.remove('hide'); } return; }
+  $('#loading').classList.add('hide'); $('#ord').classList.remove('hide');
+  myOrders.add({ ref: D.order.ref, token: k, total: D.order.total, title: D.event.title });
+  render();
+}
+function render() {
+  const o = D.order, n = D.photos.length;
+  $('#oKick').textContent = `Commande ${o.ref} · ${D.event.title}`;
+  $('#link').value = location.href;
+  $$('#pending,#paid,#cancelled').forEach((x) => x.classList.add('hide'));
+  if (o.status === 'paid') {
+    clearInterval(timer);
+    $('#oTitle').innerHTML = `Merci${o.name ? ' ' + esc(o.name.split(' ')[0]) : ''}<span class="dot">.</span>`;
+    $('#oSub').textContent = `${n} photo${n > 1 ? 's' : ''} en haute qualité${o.total ? ' · payé ' + F(o.total) : ''}.`;
+    $('#paid').classList.remove('hide');
+    const exp = new Date(D.expires);
+    $('#expNote').textContent = `Les liens de téléchargement sont valables jusqu'au ${exp.toLocaleDateString('fr-FR')} à ${exp.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}. Ensuite, rouvrez simplement cette page pour en obtenir de nouveaux.`;
+    const byId = Object.fromEntries(D.photos.map((p) => [p.id, p]));
+    $('#dl').innerHTML = D.downloads.map((d) => `<div class="it"><div class="ph" style="background-image:url(${thumb(byId[d.id].k)})"></div><a href="${d.url}" download>Télécharger HD ↓</a></div>`).join('');
+    $$('#dl a').forEach((a) => a.addEventListener('click', () => { a.classList.add('done'); a.textContent = 'Téléchargée ✓'; }));
+  } else if (o.status === 'pending') {
+    $('#oTitle').innerHTML = `Plus qu'une étape<span class="dot">.</span>`;
+    $('#oSub').textContent = `${n} photo${n > 1 ? 's' : ''} choisie${n > 1 ? 's' : ''}${o.full ? ' (toute la galerie)' : ''}. Payez pour débloquer la version HD sans filigrane.`;
+    $('#pending').classList.remove('hide');
+    $('#pAmount').textContent = F(o.total);
+    $('#pRef').textContent = o.ref;
+    const ph = phoneFmt(D.pay.phone);
+    const w = $('#payWave');
+    w.innerHTML = '';
+    if (D.pay.wave_api) {
+      w.innerHTML = `<button class="btn wave" id="waveApi">Payer ${F(o.total)} avec Wave</button>`;
+      $('#waveApi').onclick = async () => { try { const r = await api(`/api/order/${o.ref}/wave?k=${encodeURIComponent(k)}`, { method: 'POST' }); location.href = r.url; } catch (e) { toast(e.message); } };
+    } else if (D.pay.wave_link) {
+      w.innerHTML = `<a class="btn wave" href="${esc(D.pay.wave_link)}" target="_blank" rel="noopener">Payer ${F(o.total)} avec Wave</a>`;
+    }
+    const B = (s) => `<b style="color:var(--ink)">${s}</b>`;
+    $('#payManual').innerHTML = `${D.pay.wave_api || D.pay.wave_link ? 'Ou envoyez' : 'Envoyez'} ${B(F(o.total))} au ${B(ph)} (Fadel Crea) par ${B('Wave')} ou ${B('Orange Money')}, en indiquant la référence ${B(o.ref)}.`;
+    const msg = `Bonjour Fadel Crea, j'ai payé ${F(o.total)} pour la commande ${o.ref} (${D.event.title}). Nom : ${o.name}.`;
+    $('#waBtn').href = `https://wa.me/${D.pay.phone}?text=${encodeURIComponent(msg)}`;
+    $('#pMini').innerHTML = D.photos.slice(0, 24).map((p) => `<img src="${thumb(p.k)}" alt="">`).join('') + (n > 24 ? `<div class="muted" style="display:grid;place-items:center;font-size:13px">+${n - 24}</div>` : '');
+    if (!timer) timer = setInterval(() => load(true), 12000);
+  } else {
+    $('#oTitle').innerHTML = `Commande annulée<span class="dot">.</span>`;
+    $('#oSub').textContent = '';
+    $('#cancelled').classList.remove('hide');
+  }
+}
+$('#copyBtn').onclick = () => { navigator.clipboard?.writeText(location.href); toast('Lien copié'); };
+$('#allBtn').onclick = async () => {
+  const links = $$('#dl a');
+  toast(`Téléchargement de ${links.length} photo(s)…`, 3000);
+  for (const a of links) { a.click(); await new Promise((r) => setTimeout(r, 900)); }
+};
+load();
+</script>
+</body>
+</html>

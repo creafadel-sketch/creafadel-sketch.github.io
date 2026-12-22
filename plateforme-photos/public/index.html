@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Fadel Crea · Photos — Retrouvez vos photos d'événement</title>
+<meta name="description" content="Mariages, séminaires, cérémonies : retrouvez vos photos d'événement par Fadel Crea Consulting, choisissez-les et téléchargez-les en haute qualité.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.hero{background:var(--ink);color:var(--bone);padding:clamp(48px,9vw,110px) 0 clamp(44px,7vw,80px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(40px,8.4vw,104px);max-width:12ch}
+.hero h1 .ser{font-size:1.04em}
+.hero p.lead{max-width:540px;margin-top:22px;font-size:clamp(16px,1.6vw,19px);color:#d6cfc3}
+.code{margin-top:30px;display:flex;max-width:520px;background:var(--bone);padding:5px}
+.code input{flex:1;border:0;background:transparent;padding:12px 12px;font-size:17px;outline:none;color:var(--ink);min-width:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);margin-top:30px}
+.steps .n{font-family:'Archivo Black';font-size:44px;color:var(--acc);line-height:1}
+.steps h3{font-family:'Archivo Black';font-size:20px;margin:10px 0 6px;letter-spacing:-.01em}
+.steps p{color:#5b564e;font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+section{padding:clamp(50px,7vw,90px) 0}
+.h2{font-size:clamp(30px,4.6vw,54px)}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.ev{background:var(--card);border:1px solid var(--line)}
+.ev .im{aspect-ratio:4/3;background:#ddd6ca center/cover}
+.ev .tx{padding:14px 16px}
+.ev h3{font-family:'Archivo Black';font-size:18px;letter-spacing:-.01em;line-height:1.15}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:start}
+@media(max-width:760px){.find{grid-template-columns:1fr}}
+.mine a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<em>Photos</em></span></a>
+  <nav><a href="/#retrouver">Ma commande</a><a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">L'agence</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="kick" style="color:#9d968a">Fadel Crea Consulting · Photos d'événement</div>
+  <h1 class="blk" style="margin-top:18px">Vos photos, <span class="ser">en un scan</span><span class="dot">.</span></h1>
+  <p class="lead">Mariage, séminaire, baptême, cérémonie : scannez le QR code de l'événement ou entrez son code, choisissez vos photos et téléchargez-les en haute qualité.</p>
+  <form class="code" id="codeForm"><input id="code" placeholder="Code de l'événement (ex. awa-et-moussa)" autocomplete="off" autocapitalize="none"><button class="btn">Voir mes photos</button></form>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kick">Comment ça marche</div>
+  <div class="steps">
+    <div><div class="n">01</div><h3>Ouvrez la galerie</h3><p>Scannez le QR code affiché à l'événement ou ouvrez le lien reçu par WhatsApp.</p></div>
+    <div><div class="n">02</div><h3>Choisissez vos photos</h3><p>Les aperçus portent un filigrane. Touchez le rond sur chaque photo que vous voulez.</p></div>
+    <div><div class="n">03</div><h3>Payez et téléchargez</h3><p>Avec Wave ou Orange Money, sans créer de compte. Vos photos HD sans filigrane sont débloquées tout de suite après.</p></div>
+  </div>
+</div></section>
+
+<section id="evSec" class="hide" style="padding-top:0"><div class="wrap">
+  <div class="kick">Galeries publiques</div>
+  <h2 class="blk h2" style="margin-top:10px">Derniers événements<span class="dot">.</span></h2>
+  <div class="evs" id="evs"></div>
+</div></section>
+
+<section id="retrouver" style="background:#ebe5da"><div class="wrap find">
+  <div>
+    <div class="kick">Déjà commandé ?</div>
+    <h2 class="blk h2" style="margin-top:10px">Retrouver ma commande<span class="dot">.</span></h2>
+    <p class="muted" style="margin-top:12px;max-width:420px">Entrez la référence reçue (FC-1234A) et le numéro de téléphone utilisé pour commander.</p>
+    <div class="mine" id="mine" style="margin-top:18px"></div>
+  </div>
+  <form class="card" id="findForm">
+    <label for="fref" style="margin-top:0">Référence de commande</label><input class="in" id="fref" placeholder="FC-1234A" autocapitalize="characters">
+    <label for="fphone">Téléphone</label><input class="in" id="fphone" inputmode="tel" placeholder="77 123 45 67">
+    <div class="err" id="ferr"></div>
+    <button class="btn wide" style="margin-top:8px">Retrouver mes photos</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© Fadel Crea Consulting · Dakar, Sénégal</span>
+  <span><a href="https://wa.me/221781686284" target="_blank" rel="noopener">WhatsApp +221 78 168 62 84</a> · <a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">fadelcrea</a></span>
+</div></footer>
+<script src="/common.js"></script>
+<script>
+$('#codeForm').onsubmit = (e) => { e.preventDefault(); const c = $('#code').value.trim().toLowerCase().replace(/^.*\/g\//, '').replace(/[^a-z0-9-]+/g, '-'); if (c) location.href = '/g/' + c; };
+$('#findForm').onsubmit = async (e) => {
+  e.preventDefault(); $('#ferr').textContent = '';
+  try { const d = await api('/api/find', { method: 'POST', body: { ref: $('#fref').value, phone: $('#fphone').value } }); location.href = `/commande/${d.ref}?k=${d.token}`; }
+  catch (x) { $('#ferr').textContent = x.message; }
+};
+const mine = myOrders.all();
+$('#mine').innerHTML = mine.map((o) => `<a href="/commande/${o.ref}?k=${o.token}"><span><b>${esc(o.ref)}</b> · ${esc(o.title || '')}</span><span>${F(o.total)} →</span></a>`).join('');
+api('/api/events').then((list) => {
+  if (!list.length) return;
+  $('#evSec').classList.remove('hide');
+  $('#evs').innerHTML = list.map((e) => `<a class="ev" href="/g/${e.slug}"><div class="im" style="background-image:url(${e.cover ? thumb(e.cover) : ''})"></div><div class="tx"><div class="kick">${esc(e.kind || 'Événement')}${e.date ? ' · ' + fmtDate(e.date) : ''}</div><h3 style="margin-top:6px">${esc(e.title)}</h3><div class="muted" style="font-size:14px;margin-top:4px">${e.n} photos · ${e.free ? 'gratuites' : F(e.price) + ' la photo'}</div></div></a>`).join('');
+}).catch(() => {});
+</script>
+</body>
+</html>

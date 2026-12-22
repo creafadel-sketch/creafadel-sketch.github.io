@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Affiche QR · Fadel Crea Photos</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+@page{size:A4;margin:0}
+body{background:#777;display:block}
+.bar{position:sticky;top:0;background:var(--ink);color:var(--bone);padding:10px 16px;display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;z-index:2}
+.sheet{width:210mm;height:297mm;margin:16px auto;background:var(--ink);color:var(--bone);position:relative;overflow:hidden;display:flex;flex-direction:column;padding:16mm 15mm 13mm}
+.sheet .bg{position:absolute;inset:0;background:center/cover;opacity:.28}
+.sheet>*{position:relative}
+.lg{display:flex;align-items:baseline;gap:10px}
+.lg .fc{font-family:'Archivo Black';font-size:40px;color:var(--acc);letter-spacing:-.03em;line-height:1}.lg .fc i{font-style:normal;color:var(--bone)}
+.lg .nm{font-family:'Archivo Black';font-size:17px;line-height:1.05}.lg .nm em{display:block;font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:18px;opacity:.85}
+h1{font-family:'Archivo Black';font-weight:400;font-size:21mm;letter-spacing:-.03em;line-height:.95;margin-top:14mm}
+h1 .ser{font-family:'Instrument Serif';font-style:italic;letter-spacing:0}
+.ev{margin-top:7mm;font-size:6mm;color:#d9d2c6}
+.ev b{display:block;font-family:'Archivo Black';font-weight:400;font-size:8.5mm;color:var(--bone);letter-spacing:-.01em;line-height:1.1;margin-bottom:1.5mm}
+.qrw{margin:auto 0 0;display:flex;gap:10mm;align-items:flex-end}
+.qrw canvas{width:78mm;height:78mm;background:#fff;padding:4mm;display:block}
+.how{font-size:5mm;line-height:1.45;color:#e8e1d6}
+.how .n{font-family:'Archivo Black';color:var(--acc);margin-right:2mm}
+.url{margin-top:7mm;font-family:'Archivo Black';font-size:5.2mm;letter-spacing:.01em;color:var(--acc);word-break:break-all}
+.foot{margin-top:9mm;padding-top:5mm;border-top:1px solid rgba(243,238,230,.25);display:flex;justify-content:space-between;font-size:3.6mm;color:#bdb6aa}
+@media print{body{background:none}.bar{display:none}.sheet{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Affiche A4 à imprimer ou à partager en PDF</span><button class="btn sm" onclick="print()">Imprimer / PDF</button></div>
+<div class="sheet">
+  <div class="bg" id="bg"></div>
+  <div class="lg"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<em>Photos</em></span></div>
+  <h1>Vos photos<br><span class="ser">en un scan</span><span style="color:var(--acc)">.</span></h1>
+  <div class="ev"><b id="t"></b><span id="m"></span></div>
+  <div class="qrw">
+    <canvas id="qr" width="900" height="900"></canvas>
+    <div class="how">
+      <div><span class="n">1</span>Scannez avec l'appareil photo</div>
+      <div><span class="n">2</span>Choisissez vos photos</div>
+      <div><span class="n">3</span>Payez par Wave ou Orange Money</div>
+      <div><span class="n">4</span>Téléchargez en HD</div>
+      <div id="price" style="margin-top:4mm;font-family:'Archivo Black';font-size:6.5mm;color:var(--bone)"></div>
+      <div id="pin" style="margin-top:2mm"></div>
+    </div>
+  </div>
+  <div class="url" id="url"></div>
+  <div class="foot"><span>Fadel Crea Consulting · Dakar</span><span>WhatsApp +221 78 168 62 84</span></div>
+</div>
+<script src="/vendor/qrcode.js"></script>
+<script src="/common.js"></script>
+<script>
+const slug = location.pathname.split('/')[2] || '';
+const url = location.origin + '/g/' + slug;
+$('#url').textContent = url.replace(/^https?:\/\//, '');
+const q = qrcode(0, 'M'); q.addData(url); q.make();
+const n = q.getModuleCount(), cv = $('#qr'), c = cv.getContext('2d'), s = 900 / n;
+c.fillStyle = '#fff'; c.fillRect(0, 0, 900, 900); c.fillStyle = '#111110';
+for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(Math.floor(k * s), Math.floor(r * s), Math.ceil(s), Math.ceil(s));
+const gt = localStorage.getItem('fc_gt_' + slug) || '';
+api(`/api/g/${slug}`, { headers: { 'x-gallery-token': gt } }).then((d) => {
+  const e = d.event;
+  $('#t').textContent = e.title;
+  $('#m').textContent = [e.kind, e.date && fmtDate(e.date), e.place].filter(Boolean).join(' · ');
+  if (e.cover) $('#bg').style.backgroundImage = `url(${prev(e.cover)})`;
+  if (!d.locked) $('#price').textContent = e.free ? 'Photos offertes' : F(e.price) + ' la photo';
+  if (d.locked) $('#pin').textContent = 'Code PIN remis par l’organisateur';
+}).catch(() => { $('#t').textContent = 'Galerie introuvable'; });
+</script>
+</body>
+</html>

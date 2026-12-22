@@ -1,0 +1,52 @@
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  kind TEXT DEFAULT '',
+  date TEXT DEFAULT '',
+  place TEXT DEFAULT '',
+  pin TEXT DEFAULT '',
+  price INTEGER NOT NULL DEFAULT 2000,
+  packs TEXT NOT NULL DEFAULT '[]',
+  gallery_price INTEGER DEFAULT 0,
+  free INTEGER NOT NULL DEFAULT 0,
+  published INTEGER NOT NULL DEFAULT 0,
+  listed INTEGER NOT NULL DEFAULT 0,
+  cover_id INTEGER,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS albums (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  pos INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS photos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id INTEGER NOT NULL,
+  album_id INTEGER,
+  k TEXT UNIQUE NOT NULL,
+  name TEXT DEFAULT '',
+  w INTEGER, h INTEGER,
+  size INTEGER DEFAULT 0,
+  pos INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS photos_event ON photos(event_id, pos);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ref TEXT UNIQUE NOT NULL,
+  token TEXT NOT NULL,
+  event_id INTEGER NOT NULL,
+  name TEXT DEFAULT '',
+  phone TEXT DEFAULT '',
+  method TEXT DEFAULT '',
+  photo_ids TEXT NOT NULL,
+  full_gallery INTEGER NOT NULL DEFAULT 0,
+  total INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  pay_ref TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  paid_at TEXT
+);
+CREATE INDEX IF NOT EXISTS orders_event ON orders(event_id, status);
