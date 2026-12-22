@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Espace Fadel Crea · Gestion des galeries</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:#ece6dc}
+.tabsA{display:flex;gap:4px}
+.tabsA button{padding:8px 12px;font-size:14px;font-weight:600;opacity:.7;border-radius:2px}
+.tabsA button.on{opacity:1;background:rgba(243,238,230,.12)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:18px;text-align:center;margin-left:4px}
+.pg{padding:26px 0 40px}
+.h{font-size:clamp(26px,3.6vw,38px)}
+.evl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.evc{background:var(--card);border:1px solid var(--line);cursor:pointer}
+.evc .im{aspect-ratio:16/10;background:#d8d0c3 center/cover;position:relative}
+.evc .im .tag{position:absolute;top:8px;left:8px}
+.evc .tx{padding:12px 14px}
+.edit{display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start;margin-top:18px}
+@media(max-width:960px){.edit{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.packs .row{margin-top:6px}
+.drop{border:2px dashed #b9b0a2;padding:26px;text-align:center;background:#f7f3ec;cursor:pointer}
+.drop.over{border-color:var(--acc);background:#fff3ec}
+.prog{height:6px;background:#ddd5c8;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:14px}
+.pt{position:relative;background:#d8d0c3}
+.pt img{aspect-ratio:1;object-fit:cover;width:100%}
+.pt .ac{display:flex;gap:2px;position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,16,.72);padding:3px}
+.pt .ac button,.pt .ac select{color:#fff;font-size:12px;padding:3px 5px;background:transparent;border:0}
+.pt .ac select{flex:1;min-width:0}
+.pt .ac select option{color:#111}
+.pt.cover{outline:3px solid var(--acc);outline-offset:-3px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tw{overflow-x:auto;margin-top:16px;border:1px solid var(--line)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.stat .card b{font-family:'Archivo Black';font-size:30px;display:block;letter-spacing:-.02em}
+#qr{width:150px;height:150px;image-rendering:pixelated;background:#fff;padding:6px}
+.login{max-width:380px;margin:12vh auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/admin"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<em>Gestion</em></span></a>
+  <nav class="tabsA hide" id="tabsA">
+    <button data-t="events" class="on">Galeries</button>
+    <button data-t="orders">Commandes<span class="badge hide" id="pendB"></span></button>
+    <button data-t="stats">Statistiques</button>
+    <button id="logout" title="Se déconnecter">⎋</button>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<form class="login card hide" id="login">
+  <div class="kick">Espace photographe</div>
+  <h1 class="blk" style="font-size:30px;margin:8px 0 4px">Connexion<span class="dot">.</span></h1>
+  <label for="pw">Mot de passe</label><input class="in" type="password" id="pw" autocomplete="current-password">
+  <div class="err" id="lErr"></div>
+  <button class="btn wide">Entrer</button>
+</form>
+
+<!-- Galeries -->
+<section class="pg hide" id="v-events">
+  <div class="row" style="justify-content:space-between"><h1 class="blk h">Galeries<span class="dot">.</span></h1><button class="btn" id="newEv">+ Nouvelle galerie</button></div>
+  <div class="evl" id="evl"></div>
+</section>
+
+<!-- Édition -->
+<section class="pg hide" id="v-edit">
+  <button class="muted" id="back" style="font-size:14px">← Toutes les galeries</button>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><h1 class="blk h" id="eTitle"></h1><a class="btn ghost sm" id="eOpen" target="_blank">Voir la galerie ↗</a></div>
+  <div class="edit">
+    <div>
+      <form class="card" id="evForm">
+        <div class="kick">Informations</div>
+        <label>Titre de l'événement</label><input class="in" name="title" required placeholder="Mariage d'Awa et Moussa">
+        <div class="two"><div><label>Type</label><select class="in" name="kind"><option>Mariage</option><option>Séminaire</option><option>Conférence</option><option>Baptême</option><option>Cérémonie</option><option>Soirée</option><option>Sport</option><option>Remise de diplômes</option><option>Shooting</option><option>Autre</option></select></div>
+        <div><label>Date</label><input class="in" type="date" name="date"></div></div>
+        <label>Lieu</label><input class="in" name="place" placeholder="King Fahd Palace, Dakar">
+        <div class="two"><div><label>Lien (code)</label><input class="in" name="slug" placeholder="awa-et-moussa"></div>
+        <div><label>Code PIN (facultatif)</label><input class="in" name="pin" inputmode="numeric" placeholder="Galerie privée"></div></div>
+        <div class="kick" style="margin-top:22px">Prix (FCFA)</div>
+        <label class="chk"><input type="checkbox" name="free"> Photos offertes (téléchargement gratuit, sans paiement)</label>
+        <div id="priceBox">
+          <label>Prix d'une photo</label><input class="in" type="number" name="price" min="0" step="100" value="2000">
+          <label>Packs (jusqu'à 3)</label>
+          <div class="packs" id="packs"></div>
+          <label>Prix de toute la galerie (0 = non proposé)</label><input class="in" type="number" name="gallery_price" min="0" step="500" value="0">
+        </div>
+        <div class="kick" style="margin-top:22px">Publication</div>
+        <label class="chk"><input type="checkbox" name="published"> Galerie en ligne</label>
+        <label class="chk"><input type="checkbox" name="listed"> Visible sur la page d'accueil (si pas de PIN)</label>
+        <div class="err" id="eErr"></div>
+        <button class="btn wide" style="margin-top:8px">Enregistrer</button>
+        <button type="button" class="muted" id="delEv" style="margin-top:14px;font-size:13px;color:#c4301c">Supprimer la galerie et toutes ses photos</button>
+      </form>
+      <div class="card" style="margin-top:14px" id="share">
+        <div class="kick">Partager</div>
+        <div class="row" style="margin-top:12px;align-items:flex-start;flex-wrap:nowrap">
+          <canvas id="qr" width="150" height="150"></canvas>
+          <div style="flex:1;min-width:0">
+            <input class="in" id="url" readonly style="font-size:13px;padding:8px">
+            <div class="row" style="margin-top:8px;gap:6px">
+              <button class="btn sm ink" id="cpUrl">Copier</button>
+              <a class="btn sm wave" id="waShare" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="btn sm ghost" id="dlQr">QR (PNG)</button>
+              <a class="btn sm ghost" id="poster" target="_blank">Affiche ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="kick">Albums</div><button class="btn sm ghost" id="addAlb">+ Album</button></div>
+        <div class="row" id="albs" style="margin-top:10px;gap:6px"></div>
+        <p class="muted" style="font-size:13px;margin-top:8px">Ex. Cérémonie, Invités, Soirée. Facultatif : sans album, toutes les photos sont ensemble.</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="row" style="justify-content:space-between"><div class="kick">Ajouter des photos</div><select class="in" id="upAlb" style="width:auto;padding:6px 10px;font-size:14px"></select></div>
+        <div class="drop" id="drop" style="margin-top:12px"><b>Glissez vos photos JPEG ici</b><br><span class="muted" style="font-size:14px">ou cliquez pour les choisir. L'original HD est gardé privé ; l'aperçu filigrané est créé automatiquement.</span><input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+        <div id="upInfo" class="muted" style="font-size:14px;margin-top:10px"></div>
+        <div class="prog hide" id="prog"><i></i></div>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:20px"><div class="kick" id="pCount"></div><span class="muted" style="font-size:12px">★ = photo de couverture</span></div>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Commandes -->
+<section class="pg hide" id="v-orders">
+  <div class="row" style="justify-content:space-between"><h1 class="blk h">Commandes<span class="dot">.</span></h1>
+    <div class="row" style="gap:6px" id="oFilter"><button class="chip on" data-s="pending">En attente</button><button class="chip" data-s="paid">Payées</button><button class="chip" data-s="">Toutes</button></div></div>
+  <p class="muted" style="margin-top:8px;font-size:14px">Vérifiez le paiement reçu sur Wave ou Orange Money (montant + référence), puis cliquez « Confirmer ». Le client voit ses photos HD aussitôt.</p>
+  <div class="tw"><table><thead><tr><th>Réf.</th><th>Date</th><th>Client</th><th>Événement</th><th>Photos</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody id="otb"></tbody></table></div>
+</section>
+
+<!-- Stats -->
+<section class="pg hide" id="v-stats">
+  <div class="row" style="justify-content:space-between"><h1 class="blk h">Statistiques<span class="dot">.</span></h1><button class="btn ghost sm" id="csv">Exporter les ventes (Excel)</button></div>
+  <div class="stat" id="kpi"></div>
+  <div class="two" style="margin-top:14px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="tw" style="margin:0"><table><thead><tr><th>Mois</th><th>Ventes</th><th>Montant</th></tr></thead><tbody id="sMonth"></tbody></table></div>
+    <div class="tw" style="margin:0"><table><thead><tr><th>Galerie</th><th>Ventes</th><th>Montant</th></tr></thead><tbody id="sEv"></tbody></table></div>
+  </div>
+  <div class="kick" style="margin-top:24px">Photos les plus vendues</div>
+  <div class="pgrid" id="sTop"></div>
+</section>
+</main>
+
+<script src="/vendor/qrcode.js"></script>
+<script src="/common.js"></script>
+<script>
+let TOK = localStorage.getItem('fc_admin') || '';
+const A = (p, o = {}) => api(p, { ...o, headers: { ...(o.headers || {}), authorization: 'Bearer ' + TOK } }).catch((e) => { if (e.status === 401) { logout(); } throw e; });
+const show = (v) => { $$('main>section,#login').forEach((s) => s.classList.add('hide')); $(v).classList.remove('hide'); window.scrollTo(0, 0); };
+function logout() { TOK = ''; localStorage.removeItem('fc_admin'); $('#tabsA').classList.add('hide'); show('#login'); }
+$('#logout').onclick = logout;
+$('#login').onsubmit = async (e) => {
+  e.preventDefault(); $('#lErr').textContent = '';
+  try { const d = await api('/api/admin/login', { method: 'POST', body: { password: $('#pw').value } }); TOK = d.token; localStorage.setItem('fc_admin', TOK); start(); }
+  catch (x) { $('#lErr').textContent = x.message; }
+};
+$$('#tabsA [data-t]').forEach((b) => (b.onclick = () => go(b.dataset.t)));
+function go(t) {
+  $$('#tabsA [data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+  if (t === 'events') loadEvents(); if (t === 'orders') loadOrders(); if (t === 'stats') loadStats();
+  location.hash = t;
+}
+function start() { $('#tabsA').classList.remove('hide'); const h = location.hash.slice(1); if (h.startsWith('ev-')) openEv(+h.slice(3)); else go(['orders', 'stats'].includes(h) ? h : 'events'); pendingBadge(); }
+async function pendingBadge() { try { const o = await A('/api/admin/orders?status=pending'); $('#pendB').textContent = o.length; $('#pendB').classList.toggle('hide', !o.length); } catch {} }
+
+// ---------- galeries ----------
+async function loadEvents() {
+  show('#v-events');
+  const list = await A('/api/admin/events');
+  $('#evl').innerHTML = list.length ? list.map((e) => `<div class="evc" data-id="${e.id}"><div class="im" style="background-image:url(${(e.cover_k || e.first_k) ? thumb(e.cover_k || e.first_k) : ''})"><span class="tag ${e.published ? 'paid' : ''}">${e.published ? 'En ligne' : 'Brouillon'}${e.pin ? ' · PIN' : ''}</span></div><div class="tx"><div class="kick">${esc(e.kind || '')}${e.date ? ' · ' + fmtDate(e.date) : ''}</div><b style="display:block;margin-top:4px">${esc(e.title)}</b><div class="muted" style="font-size:13px;margin-top:4px">${e.n} photos · ${F(e.sales)} encaissés${e.pending ? ` · <span style="color:var(--acc)">${e.pending} en attente</span>` : ''}</div></div></div>`).join('')
+    : `<div class="card">Aucune galerie pour l'instant. Créez la première avec « Nouvelle galerie ».</div>`;
+  $$('#evl .evc').forEach((c) => (c.onclick = () => openEv(+c.dataset.id)));
+}
+$('#newEv').onclick = async () => {
+  const d = await A('/api/admin/events', { method: 'POST', body: { title: 'Nouvel événement', kind: 'Mariage', date: new Date().toISOString().slice(0, 10), price: 2000, packs: [{ n: 5, price: 8000 }, { n: 10, price: 15000 }] } });
+  openEv(d.id);
+};
+$('#back').onclick = () => go('events');
+
+let E = null;
+async function openEv(id) {
+  const d = await A('/api/admin/events/' + id);
+  E = d; show('#v-edit'); location.hash = 'ev-' + id;
+  const ev = d.event, f = $('#evForm');
+  $('#eTitle').innerHTML = esc(ev.title) + '<span class="dot">.</span>';
+  for (const n of ['title', 'kind', 'date', 'place', 'slug', 'pin', 'price', 'gallery_price']) f[n].value = ev[n] ?? '';
+  for (const n of ['free', 'published', 'listed']) f[n].checked = !!ev[n];
+  $('#priceBox').classList.toggle('hide', !!ev.free);
+  const packs = JSON.parse(ev.packs || '[]');
+  $('#packs').innerHTML = [0, 1, 2].map((i) => `<div class="row"><input class="in" type="number" min="2" placeholder="Nb photos" data-pn="${i}" value="${packs[i]?.n || ''}"><input class="in" type="number" min="0" step="500" placeholder="Prix du pack" data-pp="${i}" value="${packs[i]?.price || ''}"></div>`).join('');
+  renderShare(); renderAlbums(); renderPhotos();
+}
+$('#evForm').free.onchange = (e) => $('#priceBox').classList.toggle('hide', e.target.checked);
+$('#evForm').onsubmit = async (e) => {
+  e.preventDefault(); $('#eErr').textContent = '';
+  const f = e.target;
+  const packs = [0, 1, 2].map((i) => ({ n: +$(`[data-pn="${i}"]`).value, price: +$(`[data-pp="${i}"]`).value })).filter((p) => p.n > 1 && p.price > 0);
+  const body = { title: f.title.value, kind: f.kind.value, date: f.date.value, place: f.place.value, slug: f.slug.value, pin: f.pin.value, price: +f.price.value, gallery_price: +f.gallery_price.value, packs, free: f.free.checked, published: f.published.checked, listed: f.listed.checked };
+  try { await A('/api/admin/events/' + E.event.id, { method: 'PUT', body }); toast('Enregistré'); openEv(E.event.id); }
+  catch (x) { $('#eErr').textContent = x.message; }
+};
+$('#delEv').onclick = async () => {
+  if (!confirm(`Supprimer « ${E.event.title} » et ses ${E.photos.length} photos ? C'est définitif.`)) return;
+  await A('/api/admin/events/' + E.event.id, { method: 'DELETE' }); go('events');
+};
+function renderShare() {
+  const url = location.origin + '/g/' + E.event.slug;
+  $('#url').value = url; $('#eOpen').href = url; $('#poster').href = '/affiche/' + E.event.slug;
+  $('#waShare').href = 'https://wa.me/?text=' + encodeURIComponent(`📸 Les photos de « ${E.event.title} » sont en ligne ! Retrouvez-vous et téléchargez vos photos en HD : ${url}${E.event.pin ? `\nCode PIN : ${E.event.pin}` : ''}`);
+  drawQR($('#qr'), url, 150);
+}
+function drawQR(cv, text, size) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 2, s = size / (n + m * 2);
+  cv.width = cv.height = size; const c = cv.getContext('2d');
+  c.fillStyle = '#fff'; c.fillRect(0, 0, size, size); c.fillStyle = '#111110';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(Math.floor((k + m) * s), Math.floor((r + m) * s), Math.ceil(s), Math.ceil(s));
+}
+$('#cpUrl').onclick = () => { navigator.clipboard?.writeText($('#url').value); toast('Lien copié'); };
+$('#dlQr').onclick = () => { const cv = document.createElement('canvas'); drawQR(cv, $('#url').value, 1200); const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `QR_${E.event.slug}.png`; a.click(); };
+
+function renderAlbums() {
+  $('#albs').innerHTML = E.albums.length ? E.albums.map((a) => `<span class="chip">${esc(a.name)} <button data-ren="${a.id}" title="Renommer">✎</button><button data-del="${a.id}" title="Supprimer">×</button></span>`).join('') : '<span class="muted" style="font-size:14px">Aucun album</span>';
+  $$('#albs [data-del]').forEach((b) => (b.onclick = async () => { if (!confirm('Supprimer cet album ? Les photos restent dans la galerie.')) return; await A('/api/admin/albums/' + b.dataset.del, { method: 'DELETE' }); openEv(E.event.id); }));
+  $$('#albs [data-ren]').forEach((b) => (b.onclick = async () => { const n = prompt('Nouveau nom de l’album'); if (n) { await A('/api/admin/albums/' + b.dataset.ren, { method: 'PUT', body: { name: n } }); openEv(E.event.id); } }));
+  $('#upAlb').innerHTML = `<option value="">Sans album</option>` + E.albums.map((a) => `<option value="${a.id}">Album : ${esc(a.name)}</option>`).join('');
+}
+$('#addAlb').onclick = async () => { const n = prompt('Nom de l’album (ex. Cérémonie, Invités, Soirée)'); if (n) { await A(`/api/admin/events/${E.event.id}/albums`, { method: 'POST', body: { name: n } }); openEv(E.event.id); } };
+
+function renderPhotos() {
+  $('#pCount').textContent = E.photos.length + ' photo(s)';
+  const opts = (sel) => `<option value="">—</option>` + E.albums.map((a) => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  $('#pgrid').innerHTML = E.photos.map((p) => `<div class="pt ${p.id === E.event.cover_id ? 'cover' : ''}" data-id="${p.id}"><img loading="lazy" src="${thumb(p.k)}" alt="" title="${esc(p.name)}"><div class="ac"><button data-c title="Couverture">★</button>${E.albums.length ? `<select data-a>${opts(p.album_id)}</select>` : '<span style="flex:1"></span>'}<button data-d title="Supprimer">🗑</button></div></div>`).join('');
+  $$('#pgrid .pt').forEach((t) => {
+    const id = +t.dataset.id;
+    $('[data-c]', t).onclick = async () => { await A('/api/admin/events/' + E.event.id, { method: 'PUT', body: { cover_id: id } }); E.event.cover_id = id; renderPhotos(); toast('Photo de couverture choisie'); };
+    $('[data-d]', t).onclick = async () => { if (!confirm('Supprimer cette photo ?')) return; await A('/api/admin/photos/' + id, { method: 'DELETE' }); E.photos = E.photos.filter((p) => p.id !== id); renderPhotos(); };
+    const s = $('[data-a]', t); if (s) s.onchange = async () => { await A('/api/admin/photos/' + id, { method: 'PUT', body: { album_id: +s.value || null } }); E.photos.find((p) => p.id === id).album_id = +s.value || null; };
+  });
+}
+
+// ---------- import + filigrane ----------
+const drop = $('#drop');
+drop.onclick = () => $('#files').click();
+$('#files').onchange = (e) => upload([...e.target.files]);
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); upload([...e.dataTransfer.files].filter((f) => /^image\//.test(f.type))); };
+
+function watermark(c, W, H) {
+  const s = Math.max(W, H);
+  c.save();
+  c.translate(W / 2, H / 2); c.rotate(-Math.PI / 6);
+  const fs = Math.round(s * 0.036);
+  c.font = `${fs}px "Archivo Black", Arial Black, sans-serif`;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  const txt = 'FADEL CREA  ·  APERÇU';
+  const tw = c.measureText(txt).width + fs * 2.2, th = fs * 4.2;
+  c.lineWidth = Math.max(1, fs / 18);
+  for (let y = -s; y <= s; y += th) for (let x = -s - ((y / th) % 2 ? tw / 2 : 0); x <= s; x += tw) {
+    c.fillStyle = 'rgba(255,255,255,.30)'; c.fillText(txt, x, y);
+    c.strokeStyle = 'rgba(17,17,16,.16)'; c.strokeText(txt, x, y);
+  }
+  c.restore();
+  // marque centrale
+  const bs = Math.round(s * 0.11);
+  c.font = `${bs}px "Archivo Black", Arial Black, sans-serif`;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = 'rgba(255,90,31,.55)'; c.fillText('FC.', W / 2, H / 2);
+  c.lineWidth = Math.max(1, bs / 40); c.strokeStyle = 'rgba(255,255,255,.5)'; c.strokeText('FC.', W / 2, H / 2);
+}
+function variant(bmp, max, q) {
+  const r = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const W = Math.round(bmp.width * r), H = Math.round(bmp.height * r);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(bmp, 0, 0, W, H);
+  watermark(c, W, H);
+  return new Promise((res) => cv.toBlob(res, 'image/jpeg', q));
+}
+async function upload(files) {
+  if (!files.length) return;
+  await document.fonts.load('40px "Archivo Black"').catch(() => {});
+  const ev = E.event.id, alb = $('#upAlb').value;
+  let done = 0, fail = 0, bytes = 0;
+  const total = files.length;
+  $('#prog').classList.remove('hide');
+  const upd = () => { $('#upInfo').textContent = `Import : ${done}/${total} photo(s)${fail ? ` · ${fail} échec(s)` : ''}. Gardez cette page ouverte.`; $('#prog i').style.width = (100 * (done + fail) / total) + '%'; };
+  upd();
+  const queue = files.slice();
+  async function worker() {
+    while (queue.length) {
+      const f = queue.shift();
+      try {
+        const bmp = await createImageBitmap(f);
+        const [prev, th] = [await variant(bmp, 1600, 0.8), await variant(bmp, 640, 0.72)];
+        const fd = new FormData();
+        fd.append('orig', f, f.name); fd.append('prev', prev, 'p.jpg'); fd.append('thumb', th, 't.jpg');
+        fd.append('w', bmp.width); fd.append('h', bmp.height); fd.append('name', f.name); if (alb) fd.append('album_id', alb);
+        bmp.close && bmp.close();
+        let ok = false;
+        for (let t = 0; t < 3 && !ok; t++) { try { await A(`/api/admin/events/${ev}/photos`, { method: 'POST', body: fd }); ok = true; } catch (e) { if (t === 2) throw e; await new Promise((r) => setTimeout(r, 1500)); } }
+        done++; bytes += f.size;
+      } catch (e) { fail++; console.error(f.name, e); }
+      upd();
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  $('#upInfo').textContent = `Terminé : ${done} photo(s) importée(s)${fail ? `, ${fail} échec(s) (réessayez ces fichiers)` : ''}.`;
+  setTimeout(() => $('#prog').classList.add('hide'), 1500);
+  $('#files').value = '';
+  if (E && E.event.id === ev) openEv(ev);
+}
+
+// ---------- commandes ----------
+let oStatus = 'pending';
+$$('#oFilter [data-s]').forEach((b) => (b.onclick = () => { oStatus = b.dataset.s; $$('#oFilter .chip').forEach((x) => x.classList.toggle('on', x === b)); loadOrders(); }));
+const ST = { pending: 'En attente', paid: 'Payée', cancelled: 'Annulée' };
+const MT = { wave: 'Wave', orange: 'Orange Money', free: 'Free Money', cash: 'Espèces' };
+async function loadOrders() {
+  show('#v-orders');
+  const list = await A('/api/admin/orders' + (oStatus ? '?status=' + oStatus : ''));
+  $('#otb').innerHTML = list.length ? list.map((o) => {
+    const link = location.origin + o.link;
+    const wa = `https://wa.me/${o.phone.length === 9 ? '221' + o.phone : o.phone}?text=` + encodeURIComponent(o.status === 'paid' ? `Bonjour ${o.name}, votre paiement est confirmé. Vos photos HD sont prêtes : ${link}` : `Bonjour ${o.name}, voici votre commande ${o.ref} (${F(o.total)}) : ${link}`);
+    return `<tr><td><b>${o.ref}</b></td><td>${fmtDate(o.created_at)}</td><td>${esc(o.name)}<br><a href="${wa}" target="_blank" class="muted">${phoneFmt(o.phone)} ↗</a></td><td>${esc(o.event_title)}</td><td>${o.full_gallery ? 'Galerie' : o.count}</td><td><b>${F(o.total)}</b><br><span class="muted" style="font-size:12px">${MT[o.method] || ''}</span></td><td><span class="tag ${o.status}">${ST[o.status]}</span>${o.pay_ref && o.pay_ref !== 'manuel' ? `<br><span class="muted" style="font-size:11px">${esc(o.pay_ref)}</span>` : ''}</td><td style="white-space:nowrap">${o.status === 'pending' ? `<button class="btn sm" data-pay="${o.ref}">Confirmer</button> <button class="btn sm ghost" data-cancel="${o.ref}">Annuler</button>` : o.status === 'cancelled' ? `<button class="btn sm ghost" data-reopen="${o.ref}">Rouvrir</button>` : `<a class="btn sm ghost" href="${wa}" target="_blank">Envoyer le lien</a>`}</td></tr>`;
+  }).join('') : `<tr><td colspan="8" class="muted">Aucune commande ${oStatus === 'pending' ? 'en attente' : ''}.</td></tr>`;
+  $$('[data-pay]').forEach((b) => (b.onclick = async () => { const r = prompt(`Confirmer le paiement de la commande ${b.dataset.pay} ?\nRéférence de transaction Wave/OM (facultatif) :`, ''); if (r === null) return; await A(`/api/admin/orders/${b.dataset.pay}/paid`, { method: 'POST', body: { pay_ref: r || 'manuel' } }); toast('Paiement confirmé : le client peut télécharger'); loadOrders(); pendingBadge(); }));
+  $$('[data-cancel]').forEach((b) => (b.onclick = async () => { if (!confirm('Annuler cette commande ?')) return; await A(`/api/admin/orders/${b.dataset.cancel}/cancel`, { method: 'POST' }); loadOrders(); pendingBadge(); }));
+  $$('[data-reopen]').forEach((b) => (b.onclick = async () => { await A(`/api/admin/orders/${b.dataset.reopen}/pending`, { method: 'POST' }); loadOrders(); pendingBadge(); }));
+}
+
+// ---------- stats ----------
+async function loadStats() {
+  show('#v-stats');
+  const s = await A('/api/admin/stats');
+  $('#kpi').innerHTML = `<div class="card"><span class="kick">Encaissé</span><b>${F(s.paid.s)}</b><span class="muted">${s.paid.n} vente(s)</span></div><div class="card"><span class="kick">En attente</span><b style="color:var(--acc)">${F(s.pending.s)}</b><span class="muted">${s.pending.n} commande(s)</span></div>`;
+  $('#sMonth').innerHTML = s.months.map((m) => `<tr><td>${m.m}</td><td>${m.n}</td><td><b>${F(m.s)}</b></td></tr>`).join('') || '<tr><td colspan="3" class="muted">Pas encore de vente</td></tr>';
+  $('#sEv').innerHTML = s.byEvent.map((m) => `<tr><td>${esc(m.title)}</td><td>${m.n}</td><td><b>${F(m.s)}</b></td></tr>`).join('') || '<tr><td colspan="3" class="muted">—</td></tr>';
+  $('#sTop').innerHTML = s.top.map((t) => `<div class="pt"><img src="${thumb(t.k)}" alt=""><div class="ac" style="justify-content:center;color:#fff;font-size:12px">${t.n} vente(s)</div></div>`).join('');
+}
+$('#csv').onclick = async () => {
+  const r = await fetch('/api/admin/export.csv', { headers: { authorization: 'Bearer ' + TOK } });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'ventes-fadelcrea-photos.csv'; a.click();
+};
+
+if (TOK) start(); else show('#login');
+</script>
+</body>
+</html>

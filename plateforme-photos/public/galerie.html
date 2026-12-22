@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Galerie · Fadel Crea Photos</title>
+<meta property="og:title" content="Vos photos d'événement · Fadel Crea">
+<meta property="og:description" content="Choisissez vos photos et téléchargez-les en haute qualité.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.ghero{position:relative;background:var(--ink) center/cover;color:var(--bone);min-height:clamp(300px,52vh,520px);display:flex;align-items:flex-end}
+.ghero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,16,.25),rgba(17,17,16,.9))}
+.ghero .wrap{position:relative;z-index:1;padding-bottom:clamp(26px,4vw,48px)}
+.ghero h1{font-size:clamp(34px,6.4vw,78px);max-width:16ch}
+.meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#ddd5c8}
+.pricebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.lock{max-width:420px;margin:60px auto;text-align:center}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="fc">FC<i>.</i></span><span class="nm">Fadel Crea<em>Photos</em></span></a>
+  <nav><a href="/#retrouver">Ma commande</a><a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">L'agence</a></nav>
+</div></header>
+<main>
+<div id="loading" class="wrap" style="padding:80px 0;text-align:center" class="muted">Chargement de la galerie…</div>
+
+<div id="locked" class="wrap hide"><form class="lock card" id="pinForm">
+  <div class="kick">Galerie privée</div>
+  <h1 class="blk" style="font-size:32px;margin:10px 0 6px" id="lkTitle"></h1>
+  <p class="muted">Entrez le code PIN remis par l'organisateur ou par Fadel Crea.</p>
+  <input class="in" id="pin" inputmode="numeric" autocomplete="one-time-code" placeholder="Code PIN" style="text-align:center;font-size:22px;letter-spacing:.3em;margin-top:16px">
+  <div class="err" id="pinErr"></div>
+  <button class="btn wide" style="margin-top:6px">Ouvrir la galerie</button>
+</form></div>
+
+<div id="gal" class="hide">
+  <div class="ghero" id="ghero"><div class="wrap">
+    <div class="kick" style="color:#cfc7ba" id="gKind"></div>
+    <h1 class="blk" style="margin-top:10px" id="gTitle"></h1>
+    <div class="meta" id="gMeta"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="pricebar" id="pricebar"></div>
+    <div class="tools"><div class="tabs" id="tabs"></div><button class="btn ghost sm" id="selAll">Tout sélectionner</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<div id="nf" class="wrap hide" style="padding:90px 0;text-align:center"><h1 class="blk" style="font-size:36px">Galerie introuvable<span class="dot">.</span></h1><p class="muted" style="margin-top:10px">Vérifiez le lien ou le code de l'événement.</p><a class="btn" style="margin-top:20px" href="/">Retour à l'accueil</a></div>
+</main>
+
+<div class="cart hide" id="cart"><div class="wrap">
+  <div class="sum"><span id="cCount"></span><b id="cTotal"></b><span id="cDetail" class="muted" style="color:#b7b0a4"></span></div>
+  <div class="row"><button class="btn ghost sm" id="cClear" style="color:var(--bone)">Vider</button><button class="btn" id="cGo">Commander</button></div>
+</div></div>
+
+<div class="lb hide" id="lb">
+  <div class="bar"><span id="lbN" style="font-size:14px;opacity:.75"></span><button class="x" id="lbX" style="color:var(--bone);opacity:.9">×</button></div>
+  <div class="stage"><img id="lbImg" alt=""><button class="nav prev" id="lbP">‹</button><button class="nav next" id="lbNx">›</button></div>
+  <div class="foot"><button class="btn" id="lbSel"></button></div>
+</div>
+
+<div class="sheet hide" id="sheet"><div>
+  <button class="x" id="shX">×</button>
+  <div class="kick">Votre commande</div>
+  <h2 class="blk" style="font-size:30px;margin:8px 0 4px" id="shTotal"></h2>
+  <p class="muted" id="shDetail" style="font-size:14px"></p>
+  <form id="orderForm">
+    <div id="who">
+      <label for="oname">Nom et prénom</label><input class="in" id="oname" autocomplete="name" required>
+      <label for="ophone">Téléphone (pour retrouver vos photos)</label><input class="in" id="ophone" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67" required>
+      <label>Payer avec</label>
+      <label class="pay-opt"><input type="radio" name="m" value="wave" checked><span class="lg w">W</span>Wave</label>
+      <label class="pay-opt"><input type="radio" name="m" value="orange"><span class="lg o">OM</span>Orange Money</label>
+    </div>
+    <div class="err" id="oErr"></div>
+    <button class="btn wide" id="oBtn" style="margin-top:10px">Continuer vers le paiement</button>
+    <p class="muted" style="font-size:12px;margin-top:12px">Aucun compte à créer. Vos photos HD sans filigrane sont débloquées dès que le paiement est confirmé.</p>
+  </form>
+</div></div>
+<footer><div class="wrap">
+  <span>© Fadel Crea Consulting · Dakar, Sénégal</span>
+  <span><a href="https://wa.me/221781686284" target="_blank" rel="noopener">WhatsApp +221 78 168 62 84</a> · <a href="https://creafadel-sketch.github.io/fadelcrea/" target="_blank" rel="noopener">fadelcrea</a></span>
+</div></footer>
+<script src="/common.js"></script>
+<script>
+const slug = location.pathname.split('/')[2] || '';
+const gtKey = 'fc_gt_' + slug, selKey = 'fc_sel_' + slug;
+let G = null, view = [], album = 0, sel = new Set(), cur = -1, Q = null;
+try { sel = new Set(JSON.parse(localStorage.getItem(selKey) || '[]')); } catch {}
+
+async function load() {
+  try {
+    const d = await api(`/api/g/${slug}`, { headers: { 'x-gallery-token': localStorage.getItem(gtKey) || '' } });
+    $('#loading').classList.add('hide');
+    if (d.locked) { $('#lkTitle').textContent = d.event.title; $('#locked').classList.remove('hide'); return; }
+    G = d; render();
+  } catch (e) { $('#loading').classList.add('hide'); $('#nf').classList.remove('hide'); }
+}
+$('#pinForm').onsubmit = async (e) => {
+  e.preventDefault(); $('#pinErr').textContent = '';
+  try { const d = await api(`/api/g/${slug}/unlock`, { method: 'POST', body: { pin: $('#pin').value } }); localStorage.setItem(gtKey, d.gt); $('#locked').classList.add('hide'); load(); }
+  catch (x) { $('#pinErr').textContent = x.message; }
+};
+
+function render() {
+  const e = G.event;
+  document.title = e.title + ' · Fadel Crea Photos';
+  $('#gal').classList.remove('hide');
+  if (e.cover) $('#ghero').style.backgroundImage = `url(${prev(e.cover)})`;
+  $('#gKind').textContent = e.kind || 'Événement';
+  $('#gTitle').innerHTML = esc(e.title) + '<span class="dot">.</span>';
+  $('#gMeta').innerHTML = [e.date && fmtDate(e.date), e.place, G.photos.length + ' photos'].filter(Boolean).map(esc).join('<span>·</span>');
+  const chips = [];
+  if (e.free) chips.push(`<span class="chip on">Photos offertes : téléchargement libre</span>`);
+  else {
+    chips.push(`<span class="chip on">${F(e.price)} la photo</span>`);
+    for (const p of e.packs) chips.push(`<span class="chip">${p.n} photos : ${F(p.price)}</span>`);
+    if (e.gallery_price) chips.push(`<button class="chip" id="fullBtn" style="border-color:var(--acc)">Toute la galerie : ${F(e.gallery_price)} →</button>`);
+  }
+  $('#pricebar').innerHTML = chips.join('');
+  if ($('#fullBtn')) $('#fullBtn').onclick = () => openSheet(true);
+  const tabs = [{ id: 0, name: 'Toutes' }, ...G.albums];
+  $('#tabs').innerHTML = G.albums.length ? tabs.map((a) => `<button class="chip ${a.id === album ? 'on' : ''}" data-a="${a.id}">${esc(a.name)}</button>`).join('') : '';
+  $$('#tabs [data-a]').forEach((b) => (b.onclick = () => { album = +b.dataset.a; render(); }));
+  view = album ? G.photos.filter((p) => p.album_id === album) : G.photos;
+  // supprime de la sélection les photos qui n'existent plus
+  const ids = new Set(G.photos.map((p) => p.id)); sel = new Set([...sel].filter((i) => ids.has(i)));
+  $('#grid').innerHTML = view.map((p, i) => `<div class="tile ${sel.has(p.id) ? 'on' : ''}" data-i="${i}"><img loading="lazy" src="${thumb(p.k)}" width="${p.w || 3}" height="${p.h || 2}" alt=""><button class="sel" data-s="${p.id}" aria-label="Sélectionner">${sel.has(p.id) ? '✓' : ''}</button></div>`).join('');
+  $$('#grid .tile').forEach((t) => (t.onclick = (ev) => { if (ev.target.closest('.sel')) toggle(+ev.target.closest('.sel').dataset.s); else openLb(+t.dataset.i); }));
+  updCart();
+}
+function toggle(id) {
+  sel.has(id) ? sel.delete(id) : sel.add(id);
+  localStorage.setItem(selKey, JSON.stringify([...sel]));
+  const b = $(`#grid [data-s="${id}"]`); if (b) { b.textContent = sel.has(id) ? '✓' : ''; b.parentElement.classList.toggle('on', sel.has(id)); }
+  if (cur >= 0) lbSync();
+  updCart();
+}
+$('#selAll').onclick = () => { const all = view.every((p) => sel.has(p.id)); view.forEach((p) => (all ? sel.delete(p.id) : sel.add(p.id))); localStorage.setItem(selKey, JSON.stringify([...sel])); render(); };
+let qTimer;
+function updCart() {
+  const n = sel.size;
+  $('#selAll').textContent = view.length && view.every((p) => sel.has(p.id)) ? 'Tout désélectionner' : 'Tout sélectionner';
+  $('#cart').classList.toggle('hide', !n);
+  if (!n) return;
+  $('#cCount').textContent = n + (n > 1 ? ' photos choisies' : ' photo choisie');
+  $('#cGo').textContent = G.event.free ? 'Télécharger' : 'Commander';
+  clearTimeout(qTimer);
+  qTimer = setTimeout(async () => {
+    Q = await api(`/api/g/${slug}/quote`, { method: 'POST', body: { count: n } });
+    $('#cTotal').textContent = G.event.free ? 'Gratuit' : F(Q.total);
+    $('#cDetail').textContent = detail(Q);
+  }, 120);
+}
+function detail(q) {
+  if (q.full) return ' · toute la galerie (' + G.photos.length + ' photos)';
+  const parts = q.packs.map((p) => `${p.count > 1 ? p.count + ' × ' : ''}pack de ${p.size}`);
+  if (q.singles) parts.push(q.singles + (q.singles > 1 ? ' photos à l’unité' : ' photo à l’unité'));
+  return parts.length > 1 || q.packs.length ? ' · ' + parts.join(' + ') : '';
+}
+$('#cClear').onclick = () => { sel.clear(); localStorage.setItem(selKey, '[]'); render(); };
+
+// lightbox
+function openLb(i) { cur = i; $('#lb').classList.remove('hide'); document.body.style.overflow = 'hidden'; lbSync(); }
+function lbSync() {
+  const p = view[cur]; $('#lbImg').src = prev(p.k);
+  $('#lbN').textContent = `${cur + 1} / ${view.length} · Aperçu protégé`;
+  $('#lbSel').textContent = sel.has(p.id) ? '✓ Sélectionnée' : 'Sélectionner cette photo';
+  $('#lbSel').className = 'btn' + (sel.has(p.id) ? ' ink' : '');
+  if (view[cur + 1]) new Image().src = prev(view[cur + 1].k);
+}
+const lbClose = () => { cur = -1; $('#lb').classList.add('hide'); document.body.style.overflow = ''; };
+const lbGo = (d) => { cur = (cur + d + view.length) % view.length; lbSync(); };
+$('#lbX').onclick = lbClose; $('#lbP').onclick = () => lbGo(-1); $('#lbNx').onclick = () => lbGo(1);
+$('#lbSel').onclick = () => toggle(view[cur].id);
+document.addEventListener('keydown', (e) => { if (cur < 0) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbGo(-1); if (e.key === 'ArrowRight') lbGo(1); });
+let tx = null;
+$('#lb').addEventListener('touchstart', (e) => (tx = e.touches[0].clientX), { passive: true });
+$('#lb').addEventListener('touchend', (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) lbGo(dx < 0 ? 1 : -1); tx = null; });
+
+// commande
+let FULL = false;
+async function openSheet(full) {
+  FULL = !!full;
+  if (FULL) { $('#shTotal').textContent = F(G.event.gallery_price); $('#shDetail').textContent = `Toute la galerie · ${G.photos.length} photos en HD`; }
+  else {
+    Q = await api(`/api/g/${slug}/quote`, { method: 'POST', body: { count: sel.size } });
+    $('#shTotal').textContent = G.event.free ? 'Gratuit' : F(Q.total);
+    $('#shDetail').textContent = `${Q.full ? G.photos.length : sel.size} photo(s) en HD, sans filigrane${detail(Q)}`;
+  }
+  $('#who').classList.toggle('hide', !!G.event.free);
+  $('#oname').required = $('#ophone').required = !G.event.free;
+  $('#oBtn').textContent = G.event.free ? 'Obtenir mes photos HD' : 'Continuer vers le paiement';
+  const saved = JSON.parse(localStorage.getItem('fc_me') || '{}');
+  if (saved.name && !$('#oname').value) { $('#oname').value = saved.name; $('#ophone').value = saved.phone || ''; }
+  $('#sheet').classList.remove('hide');
+}
+$('#cGo').onclick = () => openSheet(false);
+$('#shX').onclick = () => $('#sheet').classList.add('hide');
+$('#sheet').onclick = (e) => { if (e.target.id === 'sheet') $('#sheet').classList.add('hide'); };
+$('#orderForm').onsubmit = async (e) => {
+  e.preventDefault(); $('#oErr').textContent = ''; $('#oBtn').disabled = true;
+  try {
+    const body = { full: FULL, photo_ids: [...sel], name: $('#oname').value, phone: $('#ophone').value, method: ($('input[name=m]:checked') || {}).value };
+    localStorage.setItem('fc_me', JSON.stringify({ name: body.name, phone: body.phone }));
+    const d = await api(`/api/g/${slug}/order`, { method: 'POST', body, headers: { 'x-gallery-token': localStorage.getItem(gtKey) || '' } });
+    myOrders.add({ ref: d.ref, token: d.token, total: d.total, title: G.event.title });
+    localStorage.setItem(selKey, '[]');
+    location.href = `/commande/${d.ref}?k=${d.token}`;
+  } catch (x) { $('#oErr').textContent = x.message; $('#oBtn').disabled = false; }
+};
+load();
+</script>
+</body>
+</html>

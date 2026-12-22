@@ -1,0 +1,32 @@
+# Fadel Crea · Photos — plateforme de vente de photos d'événement
+# Déploiement : voir README.md
+name = "fadelcrea-photos"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "none"
+run_worker_first = ["/g/*", "/commande/*", "/admin", "/admin/*", "/api/*", "/media/*", "/affiche/*"]
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "fadelcrea-photos"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fadelcrea-photos"
+database_id = "A_REMPLACER_APRES_wrangler_d1_create"
+
+[vars]
+BRAND = "Fadel Crea Consulting"
+# Numéro qui reçoit les paiements Wave / Orange Money et les messages WhatsApp (format international sans +)
+PAY_PHONE = "221781686284"
+# Lien de paiement marchand Wave Business (facultatif). {amount} est remplacé par le montant.
+WAVE_LINK = ""
+# Durée de validité des liens de téléchargement HD, en heures
+DOWNLOAD_HOURS = "72"
+
+# Secrets (jamais ici) : wrangler secret put ADMIN_PASSWORD / SIGNING_SECRET
+# Paiement Wave automatique (phase 2, facultatif) : WAVE_API_KEY, WAVE_WEBHOOK_SECRET
